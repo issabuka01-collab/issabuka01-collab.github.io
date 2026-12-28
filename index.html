@@ -381,8 +381,11 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 .cta h2{font-size:clamp(3.2rem,8.2vw,7.6rem);margin:26px auto 0;max-width:14ch}
 .cta h2 .light{color:var(--warm-soft)}
 .cta p.lead{color:rgba(241,237,226,.74);max-width:52ch;margin:28px auto 0;font-size:1.08rem}
-.cta-big{margin-top:48px;font-size:clamp(1.05rem,2vw,1.3rem);padding:24px 44px;gap:18px}
+.cta-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:48px}
+.cta-big{font-size:clamp(1.05rem,2vw,1.3rem);padding:24px 44px;gap:18px}
 .cta-big .arr{width:38px;height:38px;font-size:1.15rem}
+.cta-email{font-size:clamp(1rem,1.8vw,1.15rem);padding:23px 36px;gap:14px;overflow-wrap:anywhere}
+.cta-email .arr{width:34px;height:34px}
 .cta-routes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;margin-top:56px;
   padding-top:34px;border-top:1px solid var(--line-l)}
 .cta-routes a{position:relative;text-decoration:none;font-weight:620;padding:8px 2px;color:rgba(241,237,226,.88)}
@@ -539,6 +542,7 @@ body.still .portrait .arch img{animation:none}
   .exp-body p{padding-left:54px}
   .foot-name{font-size:clamp(3.6rem,16.5vw,5.4rem);white-space:normal;line-height:.88}
   .cta-big{padding:20px 30px}
+  .cta-email{padding:19px 24px;max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
@@ -794,10 +798,14 @@ body.still .portrait .arch img{animation:none}
     <div class="wrap">
       <p class="mono rv">06. Say hello</p>
       <h2 class="rv">What is <span class="light">keeping you up at night?</span></h2>
-      <p class="lead rv">Whether you are hiring, planning an event, or wrestling with a problem that refuses to sit still, start with the story so far. A note on LinkedIn is enough. Expect a reply like a person, not a brochure.</p>
-      <div class="rv">
+      <p class="lead rv">Whether you are hiring, planning an event, or wrestling with a problem that refuses to sit still, start with the story so far. A note on LinkedIn or by email is enough. Expect a reply like a person, not a brochure.</p>
+      <div class="cta-actions rv">
         <a class="btn btn-warm btn-big cta-big magnetic" href="https://www.linkedin.com/in/issabuka" target="_blank" rel="noopener">
           <span class="roll"><span>Say hello on LinkedIn</span><span>Say hello on LinkedIn</span></span>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-ghost cta-email magnetic" href="mailto:issabuka01@gmail.com">
+          <span class="roll"><span>issabuka01@gmail.com</span><span>issabuka01@gmail.com</span></span>
           <span class="arr" aria-hidden="true">→</span>
         </a>
       </div>
@@ -849,6 +857,7 @@ body.still .portrait .arch img{animation:none}
         <h3>Connect</h3>
         <ul>
           <li><a href="https://www.linkedin.com/in/issabuka" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="mailto:issabuka01@gmail.com">issabuka01@gmail.com</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
