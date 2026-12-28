@@ -282,6 +282,26 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 .about-body{margin:0;color:var(--muted);max-width:54ch;font-size:1.08rem}
 .about-body strong{color:var(--paper);font-weight:650}
 
+/* the work behind trust — plain language proof, editorial columns */
+.trust-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,96px);
+  margin-top:clamp(44px,7vh,72px);align-items:start}
+.trust-lead{font-family:var(--display);font-weight:480;letter-spacing:-.03em;line-height:1.18;
+  font-size:clamp(1.85rem,3.4vw,2.9rem);margin:0;max-width:17ch;
+  font-variation-settings:"opsz" 64,"wdth" 94}
+.trust-body{display:grid;gap:26px}
+.trust-body p{margin:0;color:var(--muted);max-width:56ch;font-size:1.08rem}
+.trust-body strong{color:var(--paper);font-weight:650}
+.trust-close{display:flex;flex-wrap:wrap;gap:.2em .55em;margin:clamp(48px,8vh,80px) 0 0;
+  padding-top:clamp(28px,4vh,40px);border-top:1px solid var(--line);
+  font-family:var(--display);font-weight:560;letter-spacing:-.03em;line-height:1.12;
+  font-size:clamp(1.65rem,3.4vw,2.7rem);font-variation-settings:"opsz" 64,"wdth" 92}
+.trust-close .light{font-family:var(--serif);font-style:italic;font-weight:400;
+  color:var(--warm-soft);letter-spacing:-.015em}
+@media (max-width:980px){
+  .trust-grid{grid-template-columns:1fr}
+  .trust-lead{max-width:24ch}
+}
+
 /* pathways — list as navigation, fill sweep on hover */
 .paths{border-top:1px solid var(--line)}
 .path{position:relative;display:grid;grid-template-columns:76px 1fr auto;gap:10px 30px;align-items:center;
@@ -607,6 +627,27 @@ body.still .portrait .arch img{animation:none}
     </div>
   </section>
 
+  <!-- THE WORK BEHIND TRUST -->
+  <section class="chapter-light" id="trust" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-top rv">
+        <span class="mono">02. The work behind trust</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="side">Civic integrity, coordinated harm and scams, in plain language.</span>
+      </div>
+      <h2 class="rv">The work behind <span class="light">trust.</span></h2>
+      <div class="trust-grid">
+        <p class="trust-lead rv">Apps built to connect people can also be misused. Some people use speed and reach to mislead, frighten, or steal trust.</p>
+        <div class="trust-body">
+          <p class="rv"><strong>Around elections,</strong> I worked with teams preparing early, slowing false stories and serious harm, and checking afterwards whether the work actually helped. We stopped organised attacks by spotting patterns early and acting calmly together.</p>
+          <p class="rv"><strong>Scams were different.</strong> Warning signs helped catch abuse before people lost money or confidence.</p>
+          <p class="rv"><strong>Across both,</strong> local experts kept us grounded in how communities really speak, share, and react. Safety improved without giving up privacy.</p>
+        </div>
+      </div>
+      <p class="trust-close rv"><span>Clear rules.</span> <span class="light">Fair decisions.</span> <span>Calm systems.</span> <span class="light">Measured results.</span></p>
+    </div>
+  </section>
+
   <!-- PATHWAYS -->
   <section class="chapter-paper" style="padding-top:0" aria-label="Start here">
     <div class="wrap">
@@ -643,7 +684,7 @@ body.still .portrait .arch img{animation:none}
       <div class="exp-head-row rv">
         <div>
           <div class="sec-top" style="margin-bottom:26px">
-            <span class="mono">02. Expertise</span>
+            <span class="mono">03. Expertise</span>
             <span class="rule" aria-hidden="true"></span>
           </div>
           <h2>The work behind <span class="light">the calm.</span></h2>
@@ -701,7 +742,7 @@ body.still .portrait .arch img{animation:none}
   <section class="principles" aria-label="Working principles">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">03. Working principles</span>
+        <span class="mono">04. Working principles</span>
         <span class="rule" aria-hidden="true" style="background:rgba(247,241,227,.18)"></span>
         <span class="side" style="color:rgba(247,241,227,.74)">Three habits worth keeping, especially when the pressure rises.</span>
       </div>
@@ -718,7 +759,7 @@ body.still .portrait .arch img{animation:none}
   <section class="speaking" id="speaking">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">04. Speaking and consulting</span>
+        <span class="mono">05. Speaking and consulting</span>
         <span class="rule" aria-hidden="true"></span>
         <span class="side">Who will be in the room, and what should they do differently afterwards? That is usually where a good talk begins.</span>
       </div>
@@ -751,7 +792,7 @@ body.still .portrait .arch img{animation:none}
   <!-- CTA -->
   <section class="cta" id="contact">
     <div class="wrap">
-      <p class="mono rv">05. Say hello</p>
+      <p class="mono rv">06. Say hello</p>
       <h2 class="rv">What is <span class="light">keeping you up at night?</span></h2>
       <p class="lead rv">Whether you are hiring, planning an event, or wrestling with a problem that refuses to sit still, start with the story so far. A note on LinkedIn is enough. Expect a reply like a person, not a brochure.</p>
       <div class="rv">
