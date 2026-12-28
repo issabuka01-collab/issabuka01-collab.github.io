@@ -101,7 +101,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    ISSA BUKA — design system
@@ -652,6 +652,205 @@ h1 .light,h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light,
   .manifesto .w{opacity:1}
   .btn .roll span,.path h3,.topic h3{transition:none}
 }
+
+/* ============================================================
+   ELEGANCE PASS — restraint over effect.
+   Same deep green ground and cream text, quieter gold, serif
+   headlines at a measured scale, hairline rules, flat panels,
+   generous air. No shader, cursor ring, grain or glow.
+   ============================================================ */
+:root{
+  --background:#062026;
+  --ink:#062026;
+  --secondary:#0a2e33;
+  --primary:#0c3439;
+  --accent:#c9a45c;
+  --warm:#c9a45c;
+  --warm-soft:#ddc08a;
+  --rust:#c9a45c;
+  --teal-bright:#ddc08a;
+  --muted:rgba(247,241,227,.72);
+  --line:rgba(247,241,227,.14);
+  --line-l:rgba(247,241,227,.14);
+  --max:1240px;
+  --pad:clamp(22px,5vw,72px);
+}
+body{font-size:17px;line-height:1.7;letter-spacing:0;font-weight:340}
+body::after{display:none}                 /* no film grain */
+#cursor{display:none}                     /* no custom cursor */
+#progress{height:2px;background:var(--warm);opacity:.85}
+::selection{background:#c9a45c;color:#062026}
+
+/* header — quiet, hairline when scrolled */
+header.scrolled{background:rgba(6,32,38,.92);border-bottom-color:var(--line)}
+.nav{min-height:68px}
+.wordmark{font-family:var(--serif);font-weight:500;font-size:1.45rem;letter-spacing:.01em;font-variation-settings:normal}
+.wordmark sup{display:none}
+.wordmark em{font-size:1em;color:var(--paper)}
+.nav-links a{font-size:.72rem;letter-spacing:.18em;color:rgba(247,241,227,.68);padding:10px 16px}
+.nav-links a::after{left:16px;right:16px;height:1px;background:var(--warm)}
+
+/* buttons — formal, small radius, no rolling text */
+.btn{border-radius:3px;padding:15px 28px;font-weight:560;font-size:.82rem;
+  letter-spacing:.14em;text-transform:uppercase;font-variation-settings:normal;
+  transition:background .35s,color .35s,border-color .35s}
+.btn .roll{height:auto}
+.btn .roll span{transition:none}
+.btn .roll span:last-child{display:none}
+.btn:hover .roll span{transform:none}
+.btn .arr{width:auto;height:auto;border-radius:0;background:none!important;border:0!important;
+  color:inherit;font-size:.95rem;transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateY(2px)}
+.btn-warm{background:var(--warm);color:#0a2429}
+.btn-warm:hover{background:var(--warm-soft)}
+.btn-ghost{border-color:rgba(247,241,227,.35);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--warm-soft);color:var(--warm-soft)}
+.btn-sm{padding:11px 20px;font-size:.74rem}
+.cta-big{padding:19px 38px;font-size:.86rem}
+.cta-big .arr{font-size:1rem}
+.alive-toggle{display:none}               /* motion toggle removed */
+
+/* hero — still, composed, soft light instead of a shader */
+.hero{background:
+  radial-gradient(90% 70% at 78% 18%,rgba(201,164,92,.10),transparent 55%),
+  radial-gradient(80% 90% at 8% 90%,rgba(12,52,57,.55),transparent 60%),
+  var(--background)}
+#shader{display:none}
+.hero-shade{display:none}
+.hero-grid{min-height:0;padding-top:clamp(132px,17vh,168px);padding-bottom:clamp(80px,11vh,120px);
+  grid-template-columns:1.05fr .95fr;gap:clamp(44px,7vw,104px)}
+.hero .mono{color:var(--warm-soft);font-size:.72rem;letter-spacing:.22em;margin-bottom:36px}
+.hero .mono::before{width:36px;background:var(--warm)}
+h1{font-family:var(--serif);font-weight:480;font-size:clamp(3rem,5.4vw,4.9rem);
+  line-height:1.08;letter-spacing:-.005em;font-variation-settings:normal}
+h1 .line>span{transform:none;animation:none}
+h1 .light{font-size:1em;color:var(--warm-soft);font-weight:460}
+.hero-role{font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:420;
+  line-height:1.45;max-width:34ch;margin-top:40px;animation:none;opacity:1;font-variation-settings:normal}
+.hero-role strong{font-weight:560;color:var(--warm-soft)}
+.hero-sub{margin-top:20px;max-width:52ch;color:var(--muted);animation:none;opacity:1}
+.hero-ctas{margin-top:44px;gap:16px}
+
+/* portrait — a framed photograph, nothing more */
+.portrait{width:min(420px,100%);animation:none;opacity:1}
+.portrait .arch{border-radius:3px;aspect-ratio:4/5;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);
+  animation:none}
+.portrait .arch img{filter:none;transform:none;animation:none;object-position:50% 18%}
+.portrait .arch::after{display:none}
+.portrait::before{inset:14px -14px auto auto;border-color:rgba(201,164,92,.4);border-radius:3px}
+.scroll-cue{display:none}
+
+/* chapters — measured scale, serif headlines, hairlines */
+section{padding:clamp(88px,13vh,140px) 0}
+.sec-top{border-top:1px solid var(--line);padding-top:20px;margin-bottom:clamp(44px,7vh,68px)}
+.sec-top .mono{font-size:.72rem;letter-spacing:.22em;color:var(--warm-soft)}
+.sec-top .side{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--muted)}
+h2{font-family:var(--serif);font-weight:480;font-size:clamp(2.5rem,4.6vw,3.9rem);
+  line-height:1.12;letter-spacing:-.005em;font-variation-settings:normal}
+h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light{font-size:1em;font-weight:460}
+.rv{transform:translateY(14px);transition:transform .9s var(--ease)}
+.manifesto{font-family:var(--serif);font-weight:460;font-size:clamp(1.9rem,3.8vw,3.1rem);
+  line-height:1.32;letter-spacing:0;max-width:26ch;font-variation-settings:normal}
+.manifesto .w{opacity:1}
+.manifesto .w.accent{font-size:1em;font-weight:500}
+.about-grid{border-top:1px solid var(--line)}
+.about-body,.trust-body p{font-size:1.02rem}
+.trust-lead{font-family:var(--serif);font-weight:460;font-size:clamp(1.6rem,2.8vw,2.3rem);
+  line-height:1.35;font-variation-settings:normal}
+.trust-close{font-family:var(--serif);font-weight:480;font-size:clamp(1.45rem,2.8vw,2.2rem);
+  font-variation-settings:normal}
+.trust-close .light{font-size:1em}
+
+/* tiles — flat panels with a hairline, no glow or lift */
+.bento{gap:14px}
+.tile{border-radius:3px;min-height:260px;padding:clamp(30px,3.4vw,44px);
+  background:rgba(247,241,227,.028);box-shadow:inset 0 0 0 1px var(--line);
+  transition:border-color .4s,background .4s}
+.tile:hover{transform:none;box-shadow:inset 0 0 0 1px rgba(201,164,92,.45);
+  background:rgba(247,241,227,.045)}
+.tile .glow{display:none}
+.tile .n{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--warm-soft);letter-spacing:.04em}
+.tile h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.65rem,2.8vw,2.3rem);
+  line-height:1.18;letter-spacing:0;padding-top:48px;font-variation-settings:normal}
+.tile p{color:var(--muted);font-size:.99rem}
+.tile .go{width:44px;height:44px;top:28px;right:28px;border-color:var(--line);
+  color:var(--warm-soft);font-size:1.05rem;opacity:1}
+a.tile:hover .go{transform:none;background:var(--warm);color:#0a2429;border-color:var(--warm)}
+.tile-wide{min-height:210px}
+.tile-wide h3{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.exp-head-row p{font-size:1rem}
+
+/* ruled lists — leadership, speaking, principles */
+.leadership-opening{font-family:var(--serif);font-size:1.3rem;line-height:1.55;font-weight:440}
+.leadership-opening strong{color:var(--warm-soft);font-weight:560}
+.leadership-list .n,.topic .n,.path .n{font-family:var(--serif);font-style:italic;
+  font-size:1rem;color:var(--warm-soft)}
+.leadership-list h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,2.5vw,1.95rem);
+  letter-spacing:0;font-variation-settings:normal}
+.leadership-list p{font-size:1rem}
+.prin .mono{font-size:.72rem;letter-spacing:.2em;color:var(--warm-soft)}
+.prin h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.4vw,2rem);
+  letter-spacing:0;font-variation-settings:normal}
+.prin p{font-size:.99rem}
+.topic{padding:clamp(28px,4vh,40px) 8px}
+.topic::before{background:rgba(247,241,227,.03)}
+.topic h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.55rem,3vw,2.4rem);
+  letter-spacing:0;font-variation-settings:normal}
+.topic:hover h3,.topic:hover p{transform:translateX(6px)}
+.topic p{color:var(--muted);font-size:1rem}
+.topic .go{width:46px;height:46px;border-color:var(--line);color:var(--warm-soft)}
+.topic:hover .go{background:var(--warm);color:#0a2429;transform:none}
+
+/* contact — centred, calm; form as a quiet panel, underline fields */
+.cta .mono{font-size:.72rem;letter-spacing:.22em;color:var(--warm-soft)}
+.cta h2{font-size:clamp(2.7rem,5.6vw,4.6rem);max-width:18ch}
+.cta p.lead{color:var(--muted);font-size:1.02rem}
+.contact-form{background:rgba(247,241,227,.028);border:1px solid var(--line);
+  border-radius:3px;max-width:720px}
+.contact-form h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,2.8vw,2.1rem);
+  letter-spacing:0;font-variation-settings:normal}
+.contact-form h3 .light{font-size:1em}
+.contact-form .form-note{font-size:.97rem}
+.field label{font-size:.68rem;letter-spacing:.2em;color:rgba(247,241,227,.6)}
+.field input,.field select,.field textarea{background:transparent;border:0;
+  border-bottom:1px solid rgba(247,241,227,.3);border-radius:0;padding:12px 2px;font-size:1rem}
+.field textarea{min-height:120px}
+.field select{background-position:right 4px center}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;
+  border-bottom-color:var(--warm)}
+.cta-routes a{font-weight:520}
+.cta-routes a small{color:var(--muted);font-weight:400}
+.cta-routes a::after{height:1px}
+
+/* footer — composed, name set in serif at a civilised size */
+footer{background:var(--background);border-top:1px solid var(--line)}
+footer::before{display:none}
+.foot-top .mono{font-size:.72rem;letter-spacing:.22em;color:var(--warm-soft)}
+.foot-top h2{font-size:clamp(2.4rem,4.6vw,3.7rem)}
+.foot-top p.lead{color:var(--muted);font-size:1rem}
+.foot-cols h3{font-size:.68rem;letter-spacing:.2em;color:rgba(247,241,227,.55)}
+.foot-cols a{color:rgba(247,241,227,.8)}
+.foot-cols p{color:var(--muted);font-size:.97rem}
+.foot-base{color:rgba(247,241,227,.6);font-size:.85rem}
+.to-top{font-weight:540}
+.to-top .disc{width:42px;height:42px;border-color:var(--line)}
+.to-top:hover .disc{background:var(--warm);color:#0a2429;transform:none}
+.foot-name{font-family:var(--serif);font-weight:460;font-size:clamp(3.2rem,8.5vw,7rem);
+  letter-spacing:.01em;line-height:1;color:rgba(247,241,227,.16);-webkit-text-stroke:0;
+  transform:none;margin:40px 0 26px;font-variation-settings:normal}
+.foot-name .fill{color:rgba(221,192,138,.4);font-weight:460}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;padding-top:132px;gap:56px}
+  .portrait{width:min(380px,88vw)}
+  .tile h3{padding-top:52px}
+}
+@media (max-width:720px){
+  h1{font-size:clamp(2.7rem,12vw,3.6rem)}
+  .hero-ctas .btn{padding:14px 22px}
+  .foot-name{font-size:clamp(2.9rem,15vw,4.4rem);white-space:nowrap}
+  .contact-form{border-radius:3px}
+}
 </style>
 </head>
 <body>
@@ -1149,14 +1348,15 @@ h1 .light,h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light,
   /* ---------- portrait parallax ---------- */
   var portraitImg = document.getElementById('portraitImg');
   function parallax(y){
+    return; /* elegance pass: portrait stays still */
     if (!portraitImg || reduced || !alive) return;
     if (y < window.innerHeight * 1.2){
       portraitImg.style.transform = 'scale(1.08) translateY(' + (y * 0.045) + 'px)';
     }
   }
 
-  /* ---------- magnetic buttons + cursor ring ---------- */
-  if (finePointer && !reduced){
+  /* ---------- magnetic buttons + cursor ring (retired in elegance pass) ---------- */
+  if (false && finePointer && !reduced){
     document.querySelectorAll('.magnetic').forEach(function(el){
       el.addEventListener('pointermove', function(e){
         if (!alive) return;
@@ -1279,7 +1479,7 @@ h1 .light,h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light,
     gl.uniform2f(uMouse, mouse.x, mouse.y);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  var shaderReady = initShader();
+  var shaderReady = false; /* elegance pass: still hero, no WebGL */
   if (shaderReady){
     drawShader(performance.now());
     (function loop(now){
