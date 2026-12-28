@@ -351,6 +351,28 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
   font-size:clamp(1.7rem,2.8vw,2.4rem);margin:16px 0 12px}
 .prin p{margin:0;color:var(--muted);max-width:34ch}
 
+/* executive leadership — track record, editorial ruled list */
+.leadership-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,7vw,110px);align-items:start}
+.leadership-intro{position:sticky;top:120px}
+.leadership-opening{color:var(--paper);font-size:1.14rem;line-height:1.62;max-width:42ch;margin:28px 0 0}
+.leadership-opening strong{color:var(--warm-soft);font-weight:650}
+.leadership-note{color:var(--muted);max-width:42ch;margin:18px 0 0}
+.leadership-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.leadership-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.leadership-list li{display:grid;grid-template-columns:56px 1fr;gap:18px;
+  padding:clamp(24px,3.6vh,34px) 6px;border-bottom:1px solid var(--line)}
+.leadership-list .n{font-family:var(--mono);font-size:.85rem;color:var(--warm);padding-top:10px}
+.leadership-list h3{font-family:var(--display);font-weight:560;letter-spacing:-.03em;line-height:1.08;
+  font-size:clamp(1.65rem,3vw,2.35rem);margin:0}
+.leadership-list p{margin:10px 0 0;color:var(--muted);max-width:54ch;font-size:1.05rem}
+@media (max-width:980px){
+  .leadership-grid{grid-template-columns:1fr}
+  .leadership-intro{position:static}
+}
+@media (max-width:720px){
+  .leadership-list li{grid-template-columns:42px 1fr;gap:12px;padding-left:4px;padding-right:4px}
+}
+
 /* speaking — dark chapter, oversized list */
 .speaking{position:relative;color:var(--paper);overflow:hidden;
   background:var(--background)}
@@ -564,6 +586,7 @@ body.still .portrait .arch img{animation:none}
     <nav class="nav-links" aria-label="Sections">
       <a href="#about" data-nav="about">About</a>
       <a href="#expertise" data-nav="expertise">Expertise</a>
+      <a href="#leadership" data-nav="leadership">Leadership</a>
       <a href="#speaking" data-nav="speaking">Speaking</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </nav>
@@ -742,11 +765,76 @@ body.still .portrait .arch img{animation:none}
     </div>
   </section>
 
+  <!-- EXECUTIVE LEADERSHIP -->
+  <section class="chapter-light" id="leadership">
+    <div class="wrap">
+      <div class="sec-top rv">
+        <span class="mono">04. Executive leadership</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="side">My track record, in plain terms.</span>
+      </div>
+      <div class="leadership-grid">
+        <div class="leadership-intro rv">
+          <h2>Executive <span class="light">leadership.</span></h2>
+          <p class="leadership-opening">When a platform decision could affect many people, someone has to help the team decide what to do, do it well, and check whether it worked. <strong>That is the work I have led.</strong></p>
+          <p class="leadership-note">I lead where judgement matters most. Pressure is high, facts are moving, and people are affected.</p>
+          <div class="leadership-actions">
+            <a class="btn btn-warm btn-sm magnetic" href="mailto:issabuka01@gmail.com">
+              <span class="roll"><span>Email Issa</span><span>Email Issa</span></span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost btn-sm magnetic" href="#speaking">
+              <span class="roll"><span>Browse speaking topics</span><span>Browse speaking topics</span></span>
+              <span class="arr" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+        <ol class="leadership-list">
+          <li class="rv">
+            <span class="n">/ 01</span>
+            <div>
+              <h3>Direction in ambiguity</h3>
+              <p>Election interventions shaped and deployed. Playbooks built locally, then scaled wider.</p>
+            </div>
+          </li>
+          <li class="rv">
+            <span class="n">/ 02</span>
+            <div>
+              <h3>Coalitions that hold</h3>
+              <p>Policy, operations, product and local experts aligned across languages and markets, through civic integrity and Covid response.</p>
+            </div>
+          </li>
+          <li class="rv">
+            <span class="n">/ 03</span>
+            <div>
+              <h3>Trust at scale</h3>
+              <p>Signals and interventions against coordinated abuse, scams, misinformation and serious harm.</p>
+            </div>
+          </li>
+          <li class="rv">
+            <span class="n">/ 04</span>
+            <div>
+              <h3>Fairer systems</h3>
+              <p>Coverage pushed where language data and enforcement were weakest.</p>
+            </div>
+          </li>
+          <li class="rv">
+            <span class="n">/ 05</span>
+            <div>
+              <h3>Outcomes owned</h3>
+              <p>KPIs reviewed after high risk moments, with lessons folded back into the system.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- PRINCIPLES -->
   <section class="principles" aria-label="Working principles">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">04. Working principles</span>
+        <span class="mono">05. Working principles</span>
         <span class="rule" aria-hidden="true" style="background:rgba(247,241,227,.18)"></span>
         <span class="side" style="color:rgba(247,241,227,.74)">Three habits worth keeping, especially when the pressure rises.</span>
       </div>
@@ -763,31 +851,31 @@ body.still .portrait .arch img{animation:none}
   <section class="speaking" id="speaking">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">05. Speaking and consulting</span>
+        <span class="mono">06. Speaking and consulting</span>
         <span class="rule" aria-hidden="true"></span>
-        <span class="side">Who will be in the room, and what should they do differently afterwards? That is usually where a good talk begins.</span>
+        <span class="side">Talks and workshops for teams who want clear, practical lessons from real platform decisions. Choose a topic to start a conversation.</span>
       </div>
       <h2 class="rv" style="margin-bottom:clamp(40px,7vh,68px)">Conversations,<br><span class="light">not lectures.</span></h2>
       <div class="topics">
-        <a class="topic rv" href="https://www.linkedin.com/in/issabuka" target="_blank" rel="noopener">
+        <a class="topic rv" href="#contact">
           <span class="n">/ 01</span>
           <span><h3>What trust looks like on an ordinary Tuesday</h3><p>Grand statements are easy on launch day. This is about the unglamorous daily work that decides whether people believe you on all the other days.</p></span>
-          <span class="go" aria-hidden="true">↗</span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="topic rv" href="https://www.linkedin.com/in/issabuka" target="_blank" rel="noopener">
+        <a class="topic rv" href="#contact">
           <span class="n">/ 02</span>
           <span><h3>Growing fast without breaking faith</h3><p>Every platform reaches the point where yesterday’s safeguards stop keeping up. How to notice that moment early, and what to build before it bites.</p></span>
-          <span class="go" aria-hidden="true">↗</span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="topic rv" href="https://www.linkedin.com/in/issabuka" target="_blank" rel="noopener">
+        <a class="topic rv" href="#contact">
           <span class="n">/ 03</span>
           <span><h3>Policy people can actually use</h3><p>The gap between what a policy says and what happens at midnight is where trust goes to die. A practical look at closing it, with examples.</p></span>
-          <span class="go" aria-hidden="true">↗</span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="topic rv" href="https://www.linkedin.com/in/issabuka" target="_blank" rel="noopener">
+        <a class="topic rv" href="#contact">
           <span class="n">/ 04</span>
           <span><h3>Seeing risk clearly, wherever it appears</h3><p>How to judge what needs attention first across very different markets, without flattening the local detail that makes the judgement sound.</p></span>
-          <span class="go" aria-hidden="true">↗</span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -796,7 +884,7 @@ body.still .portrait .arch img{animation:none}
   <!-- CTA -->
   <section class="cta" id="contact">
     <div class="wrap">
-      <p class="mono rv">06. Say hello</p>
+      <p class="mono rv">07. Say hello</p>
       <h2 class="rv">What is <span class="light">keeping you up at night?</span></h2>
       <p class="lead rv">Whether you are hiring, planning an event, or wrestling with a problem that refuses to sit still, start with the story so far. A note on LinkedIn or by email is enough. Expect a reply like a person, not a brochure.</p>
       <div class="cta-actions rv">
@@ -849,6 +937,7 @@ body.still .portrait .arch img{animation:none}
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#leadership">Leadership</a></li>
           <li><a href="#speaking">Speaking</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -893,7 +982,7 @@ body.still .portrait .arch img{animation:none}
   var header = document.getElementById('header');
   var progress = document.getElementById('progress');
   var navLinks = document.querySelectorAll('[data-nav]');
-  var sections = ['about','expertise','speaking','contact'].map(function(id){return document.getElementById(id);});
+  var sections = ['about','expertise','leadership','speaking','contact'].map(function(id){return document.getElementById(id);});
   var ticking = false;
   function onScroll(){
     var y = window.scrollY || 0;
