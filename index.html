@@ -862,9 +862,27 @@ footer::before{display:none}
   .contact-form{border-radius:3px}
 }
 
-/* ---------- mockup: proof, offer, room ---------- */
-.hero-proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin:34px 0 0;padding:20px 0 0;border-top:1px solid var(--line);list-style:none}
-.hero-proof li{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,241,227,.66)}
+/* ---------- hero credibility: short line, large wordmarks, proof below ---------- */
+.hero-credibility{margin-top:34px;padding-top:24px;border-top:1px solid var(--line);max-width:36rem}
+.hero-credibility-line{font-family:var(--serif);font-weight:460;font-size:clamp(1.14rem,1.9vw,1.28rem);
+  line-height:1.4;color:rgba(247,241,227,.92);margin:0;max-width:38ch}
+.hero-credibility-line em{font-style:italic;color:var(--warm-soft)}
+.hero-wordmarks{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin:16px 0 0}
+.hero-wordmarks .wm{font-family:var(--sans);font-size:clamp(1.6rem,3.1vw,2rem);
+  line-height:1;color:rgba(247,241,227,.95);white-space:nowrap}
+.hero-wordmarks .wm-meta{font-weight:540;letter-spacing:-.015em}
+.hero-wordmarks .wm-tiktok{font-weight:740;letter-spacing:-.045em;font-variation-settings:"wdth" 92}
+.hero-wordmarks .wm-uber{font-weight:620;letter-spacing:-.01em;font-variation-settings:"wdth" 104}
+.hero-wordmarks .sep{color:var(--warm);font-size:1.15rem;line-height:1}
+.hero-credibility + .hero-sub{margin-top:28px}
+@media (max-width:720px){
+  .hero-credibility{margin-top:30px;padding-top:22px}
+  .hero-wordmarks{gap:8px 16px}
+}
+
+/* ---------- proof, offer, room ---------- */
+.hero-proof{display:flex;flex-wrap:wrap;gap:9px 24px;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.hero-proof li{font-family:var(--mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(247,241,227,.74)}
 .hero-proof li b{color:var(--warm-soft);font-weight:500}
 .proof-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:end;margin-bottom:clamp(38px,6vh,60px)}
 .proof-head p{color:var(--muted);max-width:46ch;margin:0;font-size:1.04rem}
@@ -952,15 +970,23 @@ footer::before{display:none}
           <span class="line"><span class="light">earn trust.</span></span>
         </h1>
         <p class="hero-role">I help platform leaders turn hard safety, policy and AI risk calls into <strong>clear rules, fair decisions and measured results.</strong></p>
+        <div class="hero-credibility">
+          <p class="hero-credibility-line">Experience shaping safety <em>at global scale.</em></p>
+          <p class="hero-wordmarks" aria-label="Experience at Meta, TikTok and Uber">
+            <span class="wm wm-meta">Meta</span><span class="sep" aria-hidden="true">·</span>
+            <span class="wm wm-tiktok">TikTok</span><span class="sep" aria-hidden="true">·</span>
+            <span class="wm wm-uber">Uber</span>
+          </p>
+          <ul class="hero-proof" aria-label="Areas of proof">
+            <li><b>Proof</b>&nbsp; Civic integrity</li><li>Organised attacks</li><li>Scams</li><li>Responsible AI</li>
+          </ul>
+        </div>
         <p class="hero-sub">For teams hiring senior trust and safety leadership, planning a talk that earns its place on the agenda, or needing a calm outside view before a difficult decision scales.</p>
         <div class="hero-ctas">
           <a class="btn btn-warm magnetic" href="#offer-hire"><span class="roll"><span>Hire Issa</span></span><span class="arr" aria-hidden="true">↓</span></a>
           <a class="btn btn-ghost magnetic" href="#offer-speak"><span class="roll"><span>Book a talk</span></span><span class="arr" aria-hidden="true">↓</span></a>
           <a class="btn btn-ghost magnetic" href="#offer-consult"><span class="roll"><span>Consult</span></span><span class="arr" aria-hidden="true">↓</span></a>
         </div>
-        <ul class="hero-proof" aria-label="Areas of proof">
-          <li><b>Proof</b>&nbsp; Elections</li><li>Organised attacks</li><li>Scams</li><li>Responsible AI</li>
-        </ul>
       </div>
       <figure class="portrait" id="portrait">
         <div class="arch">
@@ -981,7 +1007,7 @@ footer::before{display:none}
         <p>Each row is the same test. What was happening, what was my part in it, and what changed for the people using the platform.</p>
       </div>
       <div class="proof-table">
-        <article class="proof-row rv"><span class="n">i.</span><h3>Protecting elections</h3>
+        <article class="proof-row rv"><span class="n">i.</span><h3>Protecting civic integrity</h3>
           <p><b>What I led</b>Preparing early with the teams who write the rules, build the product and know each place well. Plans were made locally first, then used more widely.</p>
           <p class="changed"><b>What changed</b>False stories and organised attacks were spotted early and slowed, then reviewed afterwards to see whether the work actually helped.</p></article>
         <article class="proof-row rv"><span class="n">ii.</span><h3>Stopping organised attacks and scams</h3>
@@ -1018,7 +1044,7 @@ footer::before{display:none}
         <article class="offer-card rv" id="offer-consult">
           <span class="for">For leadership teams</span><h3>Consult</h3>
           <p>A calm outside view before a difficult decision about rules, safety or AI reaches more people than you can easily pull back.</p>
-          <ul><li>Reviews of your rules and how decisions get made</li><li>Preparation for elections, crises and big launches</li><li>Clear recommendations, with owners and next steps</li></ul>
+          <ul><li>Reviews of your rules and how decisions get made</li><li>Civic integrity readiness for crises and big launches</li><li>Clear recommendations, with owners and next steps</li></ul>
           <a class="btn btn-ghost" href="#contact" data-topic="Consulting"><span class="roll"><span>Ask for a consult</span></span><span class="arr" aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -1048,13 +1074,13 @@ footer::before{display:none}
       <div class="sec-top rv">
         <span class="mono">04. The work behind trust</span>
         <span class="rule" aria-hidden="true"></span>
-        <span class="side">Elections, organised attacks and scams, in plain language.</span>
+        <span class="side">Civic integrity, organised attacks and scams, in plain language.</span>
       </div>
       <h2 class="rv">The work behind <span class="light">trust.</span></h2>
       <div class="trust-grid">
         <p class="trust-lead rv">Apps built to connect people can also be misused. Some people use speed and reach to mislead, frighten, or steal trust.</p>
         <div class="trust-body">
-          <p class="rv"><strong>Around elections,</strong> I worked with teams preparing early, slowing false stories and serious harm, and checking afterwards whether the work actually helped. We stopped organised attacks by spotting patterns early and acting calmly together.</p>
+          <p class="rv"><strong>On civic integrity,</strong> I worked with teams preparing early, slowing false stories and serious harm, and checking afterwards whether the work actually helped. We stopped organised attacks by spotting patterns early and acting calmly together.</p>
           <p class="rv"><strong>Scams were different.</strong> Warning signs helped catch abuse before people lost money or confidence.</p>
           <p class="rv"><strong>Across both,</strong> local experts kept us grounded in how communities really speak, share, and react. Safety improved without giving up privacy.</p>
         </div>
@@ -1158,14 +1184,14 @@ footer::before{display:none}
             <span class="n">/ 01</span>
             <div>
               <h3>Direction when the answer is unclear</h3>
-              <p>Election plans shaped and put into action. Made locally first, then used more widely.</p>
+              <p>Civic integrity plans shaped and put into action. Made locally first, then used more widely.</p>
             </div>
           </li>
           <li class="rv">
             <span class="n">/ 02</span>
             <div>
               <h3>Bringing people together, and keeping them together</h3>
-              <p>Rule writers, builders, front line teams and local experts aligned across languages and places, through elections and the Covid response.</p>
+              <p>Rule writers, builders, front line teams and local experts aligned across languages and places, through civic integrity work and the Covid response.</p>
             </div>
           </li>
           <li class="rv">
