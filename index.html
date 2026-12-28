@@ -932,6 +932,16 @@ footer::before{display:none}
  .offer-grid,.room-grid,.quotes{grid-template-columns:1fr}
 }
 @media (max-width:560px){.scale-strip{grid-template-columns:1fr}.scale-strip div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* ---------- merged About & expertise ---------- */
+.merged-bridge{margin-top:clamp(64px,10vh,104px);padding-top:clamp(44px,7vh,68px);
+  border-top:1px solid var(--line)}
+.merged-kicker{color:var(--warm-soft);font-size:.72rem;letter-spacing:.22em;margin:0 0 20px}
+#expertise{scroll-margin-top:96px}
+@media (max-width:1040px){
+  .nav-links{display:none}
+  .nav .btn{margin-left:auto}
+}
 </style>
 </head>
 <body>
@@ -943,9 +953,10 @@ footer::before{display:none}
   <div class="wrap nav">
     <a class="wordmark" href="#top"><sup>©2026</sup>Issa <em>Buka</em></a>
     <nav class="nav-links" aria-label="Sections">
+      <a href="#about" data-nav="about">About &amp; expertise</a>
       <a href="#proof" data-nav="proof">Proof</a>
-      <a href="#offer" data-nav="offer">Hire · Speak · Consult</a>
-      <a href="#expertise" data-nav="expertise">Expertise</a>
+      <a href="#leadership" data-nav="leadership">Leadership</a>
+      <a href="#offer" data-nav="offer">Offer</a>
       <a href="#speaking" data-nav="speaking">Speaking</a>
     </nav>
     <a class="btn btn-warm btn-sm magnetic" href="#contact">
@@ -998,112 +1009,29 @@ footer::before{display:none}
   </div>
 
 
-  <!-- PROOF: what I have done, what changed -->
-  <section class="chapter-light" id="proof">
-    <div class="wrap">
-      <div class="sec-top rv"><span class="mono">01. Proof</span><span class="rule" aria-hidden="true"></span><span class="side">What I have done, and what changed because of it.</span></div>
-      <div class="proof-head rv">
-        <h2>Experience you can <span class="light">point to.</span></h2>
-        <p>Each row is the same test. What was happening, what was my part in it, and what changed for the people using the platform.</p>
-      </div>
-      <div class="proof-table">
-        <article class="proof-row rv"><span class="n">i.</span><h3>Protecting civic integrity</h3>
-          <p><b>What I led</b>Preparing early with the teams who write the rules, build the product and know each place well. Plans were made locally first, then used more widely.</p>
-          <p class="changed"><b>What changed</b>False stories and organised attacks were spotted early and slowed, then reviewed afterwards to see whether the work actually helped.</p></article>
-        <article class="proof-row rv"><span class="n">ii.</span><h3>Stopping organised attacks and scams</h3>
-          <p><b>What I led</b>Finding the warning signs of organised abuse, scams and false stories, and acting on them before they spread.</p>
-          <p class="changed"><b>What changed</b>Warning signs caught abuse earlier, before people lost money or confidence in the platform.</p></article>
-        <article class="proof-row rv"><span class="n">iii.</span><h3>Fair protection, in every language</h3>
-          <p><b>What I led</b>Improving protection where it was weakest, guided by local experts who know how each community really speaks and shares.</p>
-          <p class="changed"><b>What changed</b>Safety improved in places usually served last, without giving up privacy to get there.</p></article>
-        <article class="proof-row rv"><span class="n">iv.</span><h3>Using AI responsibly</h3>
-          <p><b>What I led</b>Clear rules and a person in charge of the judgement calls, set before AI reached more people. Fairness checked across languages and places.</p>
-          <p class="changed"><b>What changed</b>Results checked after launch, and lessons put back into the work rather than left in a report.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- OFFER: hire, speak, consult -->
-  <section class="chapter-light" id="offer" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-top rv"><span class="mono">02. The offer</span><span class="rule" aria-hidden="true"></span><span class="side">Three ways to work together. Pick the one that fits.</span></div>
-      <h2 class="rv" style="margin-bottom:clamp(38px,6vh,60px)">Hire. Speak. <span class="light">Consult.</span></h2>
-      <div class="offer-grid">
-        <article class="offer-card rv" id="offer-hire">
-          <span class="for">For hiring teams</span><h3>Hire</h3>
-          <p>Senior trust and safety, policy and risk leadership for platforms where the hard calls are getting harder.</p>
-          <ul><li>Direction when facts are moving and pressure is high</li><li>Work that gets different teams pulling in the same direction</li><li>Outcomes owned, measured and explained plainly</li></ul>
-          <a class="btn btn-warm" href="#contact" data-topic="Hiring"><span class="roll"><span>Start a hiring conversation</span></span><span class="arr" aria-hidden="true">→</span></a>
-        </article>
-        <article class="offer-card rv" id="offer-speak">
-          <span class="for">For event organisers</span><h3>Speak</h3>
-          <p>Keynotes, panels and workshops with honest stories from real platform decisions, and lessons your audience can use on Monday.</p>
-          <ul><li>Keeping people safe online, explained in plain language</li><li>Stories first, frameworks second, jargon never</li><li>Shaped to your audience and your agenda</li></ul>
-          <a class="btn btn-ghost" href="#contact" data-topic="Speaking or a workshop"><span class="roll"><span>Book a talk</span></span><span class="arr" aria-hidden="true">→</span></a>
-        </article>
-        <article class="offer-card rv" id="offer-consult">
-          <span class="for">For leadership teams</span><h3>Consult</h3>
-          <p>A calm outside view before a difficult decision about rules, safety or AI reaches more people than you can easily pull back.</p>
-          <ul><li>Reviews of your rules and how decisions get made</li><li>Civic integrity readiness for crises and big launches</li><li>Clear recommendations, with owners and next steps</li></ul>
-          <a class="btn btn-ghost" href="#contact" data-topic="Consulting"><span class="roll"><span>Ask for a consult</span></span><span class="arr" aria-hidden="true">→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT / MANIFESTO -->
+  <!-- ABOUT & EXPERTISE, MERGED: the story, then the strengths behind it -->
   <section class="chapter-light" id="about">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">03. About</span>
+        <span class="mono">01. About &amp; expertise</span>
         <span class="rule" aria-hidden="true"></span>
-        <span class="side">A little context, before the detail.</span>
+        <span class="side">Start here. Why this work matters, and what I do best when it does.</span>
       </div>
-      <h2 class="sr-only">About Issa Buka</h2>
+      <h2 class="sr-only">About Issa Buka and his expertise</h2>
       <p class="manifesto" id="manifesto">People don’t fall in love with rules. They trust what happens when something goes wrong.</p>
       <div class="about-grid">
         <p class="about-body rv">Most people have had that moment online. A message that felt wrong. An offer that seemed too good. A decision from a platform that arrived with no explanation and left them guessing. It lasts a few seconds, yet it can colour everything that follows. <strong>That is where trust is either confirmed, or quietly lost.</strong></p>
         <p class="about-body rv">The work sits on the other side of that moment. It helps teams spot risk earlier, write rules people can actually understand, and make decisions they can explain with a straight face. The work touches rules, risk, decisions and the teams who carry them out, but the test is always human. Would this feel fair if you were the person on the receiving end?</p>
       </div>
-    </div>
-  </section>
-
-  <!-- THE WORK BEHIND TRUST -->
-  <section class="chapter-light" id="trust" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-top rv">
-        <span class="mono">04. The work behind trust</span>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="side">Civic integrity, organised attacks and scams, in plain language.</span>
-      </div>
-      <h2 class="rv">The work behind <span class="light">trust.</span></h2>
-      <div class="trust-grid">
-        <p class="trust-lead rv">Apps built to connect people can also be misused. Some people use speed and reach to mislead, frighten, or steal trust.</p>
-        <div class="trust-body">
-          <p class="rv"><strong>On civic integrity,</strong> I worked with teams preparing early, slowing false stories and serious harm, and checking afterwards whether the work actually helped. We stopped organised attacks by spotting patterns early and acting calmly together.</p>
-          <p class="rv"><strong>Scams were different.</strong> Warning signs helped catch abuse before people lost money or confidence.</p>
-          <p class="rv"><strong>Across both,</strong> local experts kept us grounded in how communities really speak, share, and react. Safety improved without giving up privacy.</p>
-        </div>
-      </div>
-      <p class="trust-close rv"><span>Clear rules.</span> <span class="light">Fair decisions.</span> <span>Calm systems.</span> <span class="light">Measured results.</span></p>
-    </div>
-  </section>
-
-  <!-- EXPERTISE -->
-  <section class="chapter-light" id="expertise">
-    <div class="wrap">
-      <div class="exp-head-row rv">
+      <div class="exp-head-row merged-bridge rv" id="expertise">
         <div>
-          <div class="sec-top" style="margin-bottom:26px">
-            <span class="mono">05. Expertise</span>
-            <span class="rule" aria-hidden="true"></span>
-          </div>
+          <p class="mono merged-kicker">Expertise</p>
           <h2>What I am <span class="light">good at.</span></h2>
         </div>
         <div>
-          <p>Seven things I have done repeatedly, in different teams and places. Each one is written the way it might be explained over coffee.</p>
-          <a class="btn btn-warm magnetic" href="#leadership">
-            <span class="roll"><span>See how I lead</span><span>See how I lead</span></span>
+          <p>The thinking above only matters if it holds up on an ordinary working day. These are the strengths I bring to that day, again and again, in different teams and places.</p>
+          <a class="btn btn-warm magnetic" href="#trust">
+            <span class="roll"><span>See it in practice</span><span>See it in practice</span></span>
             <span class="arr" aria-hidden="true">↓</span>
           </a>
         </div>
@@ -1155,13 +1083,59 @@ footer::before{display:none}
     </div>
   </section>
 
+  <!-- THE WORK BEHIND TRUST -->
+  <section class="chapter-light" id="trust" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-top rv">
+        <span class="mono">02. The work behind trust</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="side">That thinking in practice, in plain language.</span>
+      </div>
+      <h2 class="rv">The work behind <span class="light">trust.</span></h2>
+      <div class="trust-grid">
+        <p class="trust-lead rv">Apps built to connect people can also be misused. Some people use speed and reach to mislead, frighten, or steal trust.</p>
+        <div class="trust-body">
+          <p class="rv"><strong>On civic integrity,</strong> I worked with teams preparing early, slowing false stories and serious harm, and checking afterwards whether the work actually helped. We stopped organised attacks by spotting patterns early and acting calmly together.</p>
+          <p class="rv"><strong>Scams were different.</strong> Warning signs helped catch abuse before people lost money or confidence.</p>
+          <p class="rv"><strong>Across both,</strong> local experts kept us grounded in how communities really speak, share, and react. Safety improved without giving up privacy.</p>
+        </div>
+      </div>
+      <p class="trust-close rv"><span>Clear rules.</span> <span class="light">Fair decisions.</span> <span>Calm systems.</span> <span class="light">Measured results.</span></p>
+    </div>
+  </section>
+
+  <!-- PROOF: what I have done, what changed -->
+  <section class="chapter-light" id="proof">
+    <div class="wrap">
+      <div class="sec-top rv"><span class="mono">03. Proof</span><span class="rule" aria-hidden="true"></span><span class="side">What I have done, and what changed because of it.</span></div>
+      <div class="proof-head rv">
+        <h2>Experience you can <span class="light">point to.</span></h2>
+        <p>The same work, set out row by row. What was happening, what was my part in it, and what changed for the people using the platform.</p>
+      </div>
+      <div class="proof-table">
+        <article class="proof-row rv"><span class="n">i.</span><h3>Protecting civic integrity</h3>
+          <p><b>What I led</b>Preparing early with the teams who write the rules, build the product and know each place well. Plans were made locally first, then used more widely.</p>
+          <p class="changed"><b>What changed</b>False stories and organised attacks were spotted early and slowed, then reviewed afterwards to see whether the work actually helped.</p></article>
+        <article class="proof-row rv"><span class="n">ii.</span><h3>Stopping organised attacks and scams</h3>
+          <p><b>What I led</b>Finding the warning signs of organised abuse, scams and false stories, and acting on them before they spread.</p>
+          <p class="changed"><b>What changed</b>Warning signs caught abuse earlier, before people lost money or confidence in the platform.</p></article>
+        <article class="proof-row rv"><span class="n">iii.</span><h3>Fair protection, in every language</h3>
+          <p><b>What I led</b>Improving protection where it was weakest, guided by local experts who know how each community really speaks and shares.</p>
+          <p class="changed"><b>What changed</b>Safety improved in places usually served last, without giving up privacy to get there.</p></article>
+        <article class="proof-row rv"><span class="n">iv.</span><h3>Using AI responsibly</h3>
+          <p><b>What I led</b>Clear rules and a person in charge of the judgement calls, set before AI reached more people. Fairness checked across languages and places.</p>
+          <p class="changed"><b>What changed</b>Results checked after launch, and lessons put back into the work rather than left in a report.</p></article>
+      </div>
+    </div>
+  </section>
+
   <!-- EXECUTIVE LEADERSHIP -->
   <section class="chapter-light" id="leadership">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">06. Executive leadership</span>
+        <span class="mono">04. Executive leadership</span>
         <span class="rule" aria-hidden="true"></span>
-        <span class="side">My track record, in plain terms.</span>
+        <span class="side">That record, applied when the call is hard.</span>
       </div>
       <div class="leadership-grid">
         <div class="leadership-intro rv">
@@ -1173,8 +1147,8 @@ footer::before{display:none}
               <span class="roll"><span>Write to Issa</span><span>Write to Issa</span></span>
               <span class="arr" aria-hidden="true">→</span>
             </a>
-            <a class="btn btn-ghost btn-sm magnetic" href="#speaking">
-              <span class="roll"><span>Browse speaking topics</span><span>Browse speaking topics</span></span>
+            <a class="btn btn-ghost btn-sm magnetic" href="#offer">
+              <span class="roll"><span>See ways to work together</span><span>See ways to work together</span></span>
               <span class="arr" aria-hidden="true">↓</span>
             </a>
           </div>
@@ -1231,9 +1205,9 @@ footer::before{display:none}
   <section class="principles" aria-label="Working principles">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">07. Working principles</span>
+        <span class="mono">05. Working principles</span>
         <span class="rule" aria-hidden="true" style="background:rgba(247,241,227,.18)"></span>
-        <span class="side" style="color:rgba(247,241,227,.74)">Three habits worth keeping, especially when the pressure rises.</span>
+        <span class="side" style="color:rgba(247,241,227,.74)">The habits behind that leadership, especially when the pressure rises.</span>
       </div>
       <h2 class="sr-only">Working principles</h2>
       <div class="prin-grid">
@@ -1244,13 +1218,41 @@ footer::before{display:none}
     </div>
   </section>
 
+  <!-- OFFER: hire, speak, consult -->
+  <section class="chapter-light" id="offer">
+    <div class="wrap">
+      <div class="sec-top rv"><span class="mono">06. The offer</span><span class="rule" aria-hidden="true"></span><span class="side">You have seen the work, and how I lead. Three ways to work together. Pick the one that fits.</span></div>
+      <h2 class="rv" style="margin-bottom:clamp(38px,6vh,60px)">Hire. Speak. <span class="light">Consult.</span></h2>
+      <div class="offer-grid">
+        <article class="offer-card rv" id="offer-hire">
+          <span class="for">For hiring teams</span><h3>Hire</h3>
+          <p>Senior trust and safety, policy and risk leadership for platforms where the hard calls are getting harder.</p>
+          <ul><li>Direction when facts are moving and pressure is high</li><li>Work that gets different teams pulling in the same direction</li><li>Outcomes owned, measured and explained plainly</li></ul>
+          <a class="btn btn-warm" href="#contact" data-topic="Hiring"><span class="roll"><span>Start a hiring conversation</span></span><span class="arr" aria-hidden="true">→</span></a>
+        </article>
+        <article class="offer-card rv" id="offer-speak">
+          <span class="for">For event organisers</span><h3>Speak</h3>
+          <p>Keynotes, panels and workshops with honest stories from real platform decisions, and lessons your audience can use on Monday.</p>
+          <ul><li>Keeping people safe online, explained in plain language</li><li>Stories first, frameworks second, jargon never</li><li>Shaped to your audience and your agenda</li></ul>
+          <a class="btn btn-ghost" href="#contact" data-topic="Speaking or a workshop"><span class="roll"><span>Book a talk</span></span><span class="arr" aria-hidden="true">→</span></a>
+        </article>
+        <article class="offer-card rv" id="offer-consult">
+          <span class="for">For leadership teams</span><h3>Consult</h3>
+          <p>A calm outside view before a difficult decision about rules, safety or AI reaches more people than you can easily pull back.</p>
+          <ul><li>Reviews of your rules and how decisions get made</li><li>Civic integrity readiness for crises and big launches</li><li>Clear recommendations, with owners and next steps</li></ul>
+          <a class="btn btn-ghost" href="#contact" data-topic="Consulting"><span class="roll"><span>Ask for a consult</span></span><span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- SPEAKING -->
   <section class="speaking" id="speaking">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">08. Speaking topics</span>
+        <span class="mono">07. Speaking topics</span>
         <span class="rule" aria-hidden="true"></span>
-        <span class="side">Talks and workshops for teams who want clear, practical lessons from real platform decisions. Choose a topic to start a conversation.</span>
+        <span class="side">One of those ways, in the room. Talks and workshops with clear, practical lessons from real platform decisions.</span>
       </div>
       <h2 class="rv" style="margin-bottom:clamp(40px,7vh,68px)">Conversations,<br><span class="light">not lectures.</span></h2>
       <div class="topics">
@@ -1286,7 +1288,7 @@ footer::before{display:none}
   <!-- CTA -->
   <section class="cta" id="contact">
     <div class="wrap">
-      <p class="mono rv">10. Contact</p>
+      <p class="mono rv">08. Contact</p>
       <h2 class="rv">What is <span class="light">keeping you up at night?</span></h2>
       <p class="lead rv">Hiring, booking a talk, or asking for a consult, start with the story so far. A note on LinkedIn is enough. Expect a reply like a person, not a brochure.</p>
       <div class="cta-actions rv">
@@ -1334,9 +1336,9 @@ footer::before{display:none}
         </div>
       </form>
       <div class="cta-routes rv">
-        <a href="#expertise">Hiring?<small>Senior leadership for hard calls</small></a>
-        <a href="#speaking">Speaking?<small>Keynotes, panels and workshops</small></a>
-        <a href="#contact">Consulting?<small>A calm outside view, before it scales</small></a>
+        <a href="#offer-hire">Hiring?<small>Senior leadership for hard calls</small></a>
+        <a href="#offer-speak">Speaking?<small>Keynotes, panels and workshops</small></a>
+        <a href="#offer-consult">Consulting?<small>A calm outside view, before it scales</small></a>
       </div>
     </div>
   </section>
@@ -1371,9 +1373,10 @@ footer::before{display:none}
       <div>
         <h3>Explore</h3>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#about">About &amp; expertise</a></li>
+          <li><a href="#proof">Proof</a></li>
           <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#offer">Hire, speak, consult</a></li>
           <li><a href="#speaking">Speaking</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -1417,7 +1420,7 @@ footer::before{display:none}
   var header = document.getElementById('header');
   var progress = document.getElementById('progress');
   var navLinks = document.querySelectorAll('[data-nav]');
-  var sections = ['proof','offer','expertise','speaking','contact'].map(function(id){return document.getElementById(id);});
+  var sections = ['about','proof','leadership','offer','speaking','contact'].map(function(id){return document.getElementById(id);});
   var ticking = false;
   function onScroll(){
     var y = window.scrollY || 0;
