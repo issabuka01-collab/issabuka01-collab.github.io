@@ -1166,6 +1166,51 @@ section>.wrap{position:relative;z-index:1}
 @media (max-width:980px){.proof-row .motif{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){.topic .go{transition:none}}
 
+/* ---------- separate offers, separate readers ----------
+   Where the page speaks to different people, or covers distinct
+   ground, each part gets its own labelled row or block, so it
+   reads as alternatives at first glance, never as one pitch. */
+
+/* hero: three pathways, one per reader, each with its own action */
+.hero-paths{margin-top:36px;border-top:1px solid var(--line)}
+.hero-paths-intro{font-family:var(--serif);font-style:italic;font-size:1.08rem;
+  color:var(--warm-soft);margin:20px 0 6px}
+.hero-path{display:flex;align-items:center;justify-content:space-between;gap:22px;
+  padding:17px 0;border-bottom:1px solid var(--line)}
+.hero-path-for{display:block;font-family:var(--mono);font-size:.68rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--warm-soft)}
+.hero-path p{margin:5px 0 0;color:var(--paper);font-size:1rem;line-height:1.45;max-width:36ch}
+.hero-path .btn{flex:none;padding:13px 20px}
+@media (max-width:720px){
+  .hero-path{gap:16px;padding:15px 0}
+  .hero-path p{font-size:.97rem}
+  .hero-path .btn{padding:12px 16px;font-size:.74rem}
+}
+
+/* hero proof: the label stands apart, each area its own item */
+.hero-proof-block{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.hero-proof-label{display:block;font-family:var(--mono);font-size:.66rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--warm-soft)}
+.hero-proof{display:grid;grid-template-columns:1fr 1fr;gap:9px 26px;
+  margin:12px 0 0;padding:0;border-top:0}
+.hero-proof li{display:flex;align-items:baseline;gap:10px;line-height:1.5}
+.hero-proof li::before{content:"";flex:none;width:12px;height:1px;background:var(--warm);
+  transform:translateY(-3px)}
+@media (max-width:720px){
+  .hero-proof{gap:8px 18px}
+  .hero-proof li{font-size:.68rem;letter-spacing:.12em}
+}
+
+/* about: two perspectives, labelled, so they stay distinct stacked */
+.about-label{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--warm-soft);margin:0 0 16px}
+
+/* trust: one ruled block per topic, labelled before it is read */
+.trust-body{gap:24px}
+.trust-block{border-top:1px solid var(--line);padding-top:18px}
+.trust-block .trust-label{display:block;font-family:var(--mono);font-size:.68rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--warm-soft);margin-bottom:10px}
+
 </style>
 </head>
 <body>
@@ -1212,15 +1257,39 @@ section>.wrap{position:relative;z-index:1}
             <span class="wm wm-tiktok">TikTok</span><span class="sep" aria-hidden="true">·</span>
             <span class="wm wm-uber">Uber</span>
           </p>
-          <ul class="hero-proof" aria-label="Areas of proof">
-            <li><b>Proof</b>&nbsp; Civic integrity</li><li>Organised attacks</li><li>Scams</li><li>Responsible AI</li>
-          </ul>
+          <div class="hero-proof-block">
+            <span class="hero-proof-label">Proof</span>
+            <ul class="hero-proof" aria-label="Areas of proof">
+              <li>Civic integrity</li>
+              <li>Organised attacks</li>
+              <li>High severity societal harms</li>
+              <li>Responsible AI</li>
+            </ul>
+          </div>
         </div>
-        <p class="hero-sub">For teams hiring senior trust and safety leadership, planning a talk that earns its place on the agenda, or needing a calm outside view before a difficult decision scales.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-warm magnetic" href="#offer-hire"><span class="roll"><span>Hire Issa</span></span><span class="arr" aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost magnetic" href="#offer-speak"><span class="roll"><span>Book a talk</span></span><span class="arr" aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost magnetic" href="#offer-consult"><span class="roll"><span>Consult</span></span><span class="arr" aria-hidden="true">↓</span></a>
+        <div class="hero-paths">
+          <p class="hero-paths-intro">Three separate ways to work together. Pick yours.</p>
+          <div class="hero-path">
+            <div>
+              <span class="hero-path-for">For hiring teams</span>
+              <p>Senior trust and safety leadership for your team.</p>
+            </div>
+            <a class="btn btn-warm magnetic" href="#offer-hire"><span class="roll"><span>Hire Issa</span></span><span class="arr" aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-path">
+            <div>
+              <span class="hero-path-for">For event organisers</span>
+              <p>A talk that earns its place on the agenda.</p>
+            </div>
+            <a class="btn btn-ghost magnetic" href="#offer-speak"><span class="roll"><span>Book a talk</span></span><span class="arr" aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-path">
+            <div>
+              <span class="hero-path-for">For leadership teams</span>
+              <p>A calm outside view before a difficult decision scales.</p>
+            </div>
+            <a class="btn btn-ghost magnetic" href="#offer-consult"><span class="roll"><span>Consult</span></span><span class="arr" aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </div>
       <figure class="portrait" id="portrait">
@@ -1257,8 +1326,14 @@ section>.wrap{position:relative;z-index:1}
       <h2 class="sr-only">About Issa Buka and his expertise</h2>
       <p class="manifesto" id="manifesto">People don’t fall in love with rules. They trust what happens when something goes wrong.</p>
       <div class="about-grid">
-        <p class="about-body rv">Most people have had that moment online. A message that felt wrong. An offer that seemed too good. A decision from a platform that arrived with no explanation and left them guessing. It lasts a few seconds, yet it can colour everything that follows. <strong>That is where trust is either confirmed, or quietly lost.</strong></p>
-        <p class="about-body rv">The work sits on the other side of that moment. It helps teams spot risk earlier, write rules people can actually understand, and make decisions they can explain with a straight face. The work touches rules, risk, decisions and the teams who carry them out, but the test is always human. Would this feel fair if you were the person on the receiving end?</p>
+        <div class="rv">
+          <p class="about-label">The moment people remember</p>
+          <p class="about-body">Most people have had that moment online. A message that felt wrong. An offer that seemed too good. A decision from a platform that arrived with no explanation and left them guessing. It lasts a few seconds, yet it can colour everything that follows. <strong>That is where trust is either confirmed, or quietly lost.</strong></p>
+        </div>
+        <div class="rv">
+          <p class="about-label">The work on the other side</p>
+          <p class="about-body">It helps teams spot risk earlier, write rules people can actually understand, and make decisions they can explain with a straight face. The work touches rules, risk, decisions and the teams who carry them out, but the test is always human. Would this feel fair if you were the person on the receiving end?</p>
+        </div>
       </div>
       <div class="exp-head-row merged-bridge rv" id="expertise">
         <div>
@@ -1323,11 +1398,28 @@ section>.wrap{position:relative;z-index:1}
       </div>
       <h2 class="rv">The work behind <span class="light">trust.</span></h2>
       <div class="trust-grid">
-        <p class="trust-lead rv">Apps built to connect people can also be misused. Some people use speed and reach to mislead, frighten, or steal trust.</p>
+        <p class="trust-lead rv">Civic integrity and high severity societal harms: violence and incitement, harassment and scams. At platform scale, one failure can reach millions before anyone has time to react.</p>
         <div class="trust-body">
-          <p class="rv"><strong>On civic integrity,</strong> I worked with teams preparing early, slowing false stories and serious harm, and checking afterwards whether the work actually helped. We stopped organised attacks by spotting patterns early and acting calmly together.</p>
-          <p class="rv"><strong>Scams were different.</strong> Warning signs helped catch abuse before people lost money or confidence.</p>
-          <p class="rv"><strong>Across both,</strong> local experts kept us grounded in how communities really speak, share, and react. Safety improved without giving up privacy.</p>
+          <div class="trust-block rv">
+            <span class="trust-label">Civic integrity</span>
+            <p>Prepare early for false stories and organised attacks, plan locally first, then review whether the response helped.</p>
+          </div>
+          <div class="trust-block rv">
+            <span class="trust-label">Violence and incitement</span>
+            <p>Prepare early, spot organised patterns, slow the spread, then check whether the response worked.</p>
+          </div>
+          <div class="trust-block rv">
+            <span class="trust-label">Harassment</span>
+            <p>Protect the people targeted and act in proportion to the risk, with closest attention to those with most to lose.</p>
+          </div>
+          <div class="trust-block rv">
+            <span class="trust-label">Scams</span>
+            <p>Act on warning signs before people lose money or confidence.</p>
+          </div>
+          <div class="trust-block rv">
+            <span class="trust-label">Across all four</span>
+            <p>Local experts keep the response grounded in how communities really speak, share and react, without giving up privacy.</p>
+          </div>
         </div>
       </div>
       <div class="trust-flow rv" aria-label="How the work runs, step by step">
@@ -1359,18 +1451,18 @@ section>.wrap{position:relative;z-index:1}
   <!-- PROOF: what I have done, what changed -->
   <section class="chapter-light" id="proof">
     <div class="wrap">
-      <div class="sec-top rv"><span class="mono">03. Proof</span><span class="rule" aria-hidden="true"></span><span class="side">What I have done, and what changed because of it.</span></div>
+      <div class="sec-top rv"><span class="mono">03. Proof</span><span class="rule" aria-hidden="true"></span><span class="side">The record, row by row.</span></div>
       <div class="proof-head rv">
         <h2>Experience you can <span class="light">point to.</span></h2>
-        <p>The same work, set out row by row. What was happening, what was my part in it, and what changed for the people using the platform.</p>
+        <p>Each row answers two questions, in its own column. What did I lead? And what changed for the people using the platform?</p>
       </div>
       <div class="proof-table">
         <article class="proof-row rv"><span class="n"><span class="motif"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="shieldGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d9bc"/><stop offset=".55" stop-color="#b7a37e"/><stop offset="1" stop-color="#7d6f4e"/></linearGradient><linearGradient id="shieldTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b6b6f"/><stop offset="1" stop-color="#07262c"/></linearGradient></defs><path style="fill:url(#shieldGold);stroke:rgba(247,241,227,.4)" d="M24 4l15 5.4V21c0 10.6-6.4 18-15 23C15.4 39 9 31.6 9 21V9.4z"/><path style="fill:rgba(6,32,38,.24);stroke:none" d="M24 4l15 5.4V21c0 10.6-6.4 18-15 23z"/><path style="fill:url(#shieldTeal);stroke:rgba(240,217,164,.45)" d="M24 9.5l10 3.6V21c0 7.6-4.4 13-10 16.8C18.4 34 14 28.6 14 21v-7.9z"/><path style="fill:none;stroke:#f7f1e3;stroke-width:3" d="M17.5 23.5l4.6 4.6 8.4-10.2"/><ellipse style="fill:rgba(255,255,255,.2);stroke:none" cx="16.5" cy="14" rx="3.4" ry="7" transform="rotate(-16 16.5 14)"/></svg></span></span><h3>Protecting civic integrity</h3>
           <p><b>What I led</b>Preparing early with the teams who write the rules, build the product and know each place well. Plans were made locally first, then used more widely.</p>
           <p class="changed"><b>What changed</b>False stories and organised attacks were spotted early and slowed, then reviewed afterwards to see whether the work actually helped.</p></article>
-        <article class="proof-row rv"><span class="n"><span class="motif"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="radarFace" cx=".34" cy=".28" r=".9"><stop offset="0" stop-color="#2b6b6f"/><stop offset=".55" stop-color="#12484e"/><stop offset="1" stop-color="#07262c"/></radialGradient><radialGradient id="radarDot" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#efe4c8"/><stop offset=".55" stop-color="#b7a37e"/><stop offset="1" stop-color="#7d6f4e"/></radialGradient></defs><circle style="fill:url(#radarFace);stroke:rgba(183,163,126,.65)" cx="24" cy="24" r="20"/><circle style="fill:none;stroke:rgba(240,217,164,.4)" cx="24" cy="24" r="13.5"/><circle style="fill:none;stroke:rgba(240,217,164,.28)" cx="24" cy="24" r="7.5"/><path style="fill:rgba(183,163,126,.3);stroke:none" d="M24 24L24 4a20 20 0 0 1 14.1 5.9z"/><path style="fill:none;stroke:#e6d9bc;stroke-width:2" d="M24 24L38.1 9.9"/><circle style="fill:url(#radarDot);stroke:rgba(247,241,227,.5)" cx="33" cy="16" r="3.6"/><circle style="fill:rgba(255,255,255,.75);stroke:none" cx="31.9" cy="14.9" r="1"/><circle style="fill:url(#radarDot);stroke:none" cx="24" cy="24" r="2.8"/><ellipse style="fill:rgba(255,255,255,.16);stroke:none" cx="16" cy="12.5" rx="7" ry="3.6" transform="rotate(-24 16 12.5)"/></svg></span></span><h3>Stopping organised attacks and scams</h3>
-          <p><b>What I led</b>Finding the warning signs of organised abuse, scams and false stories, and acting on them before they spread.</p>
-          <p class="changed"><b>What changed</b>Warning signs caught abuse earlier, before people lost money or confidence in the platform.</p></article>
+        <article class="proof-row rv"><span class="n"><span class="motif"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="radarFace" cx=".34" cy=".28" r=".9"><stop offset="0" stop-color="#2b6b6f"/><stop offset=".55" stop-color="#12484e"/><stop offset="1" stop-color="#07262c"/></radialGradient><radialGradient id="radarDot" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#efe4c8"/><stop offset=".55" stop-color="#b7a37e"/><stop offset="1" stop-color="#7d6f4e"/></radialGradient></defs><circle style="fill:url(#radarFace);stroke:rgba(183,163,126,.65)" cx="24" cy="24" r="20"/><circle style="fill:none;stroke:rgba(240,217,164,.4)" cx="24" cy="24" r="13.5"/><circle style="fill:none;stroke:rgba(240,217,164,.28)" cx="24" cy="24" r="7.5"/><path style="fill:rgba(183,163,126,.3);stroke:none" d="M24 24L24 4a20 20 0 0 1 14.1 5.9z"/><path style="fill:none;stroke:#e6d9bc;stroke-width:2" d="M24 24L38.1 9.9"/><circle style="fill:url(#radarDot);stroke:rgba(247,241,227,.5)" cx="33" cy="16" r="3.6"/><circle style="fill:rgba(255,255,255,.75);stroke:none" cx="31.9" cy="14.9" r="1"/><circle style="fill:url(#radarDot);stroke:none" cx="24" cy="24" r="2.8"/><ellipse style="fill:rgba(255,255,255,.16);stroke:none" cx="16" cy="12.5" rx="7" ry="3.6" transform="rotate(-24 16 12.5)"/></svg></span></span><h3>Stopping high severity societal harms</h3>
+          <p><b>What I led</b>Finding the warning signs of violence and incitement, harassment, scams and false stories, and acting on them before they spread.</p>
+          <p class="changed"><b>What changed</b>Warning signs caught abuse earlier, before people were harmed, silenced or lost money.</p></article>
         <article class="proof-row rv"><span class="n"><span class="motif"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="globeFace" cx=".33" cy=".27" r=".95"><stop offset="0" stop-color="#3a7d80"/><stop offset=".5" stop-color="#14555a"/><stop offset="1" stop-color="#062026"/></radialGradient><radialGradient id="globeDot" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#efe4c8"/><stop offset="1" stop-color="#8a7a55"/></radialGradient></defs><circle style="fill:url(#globeFace);stroke:rgba(183,163,126,.65)" cx="24" cy="24" r="20"/><ellipse style="fill:none;stroke:rgba(240,217,164,.75)" cx="24" cy="24" rx="9" ry="20"/><path style="fill:none;stroke:rgba(240,217,164,.42)" d="M4.5 24h39M8.5 13.5h31M8.5 34.5h31"/><path style="fill:none;stroke:rgba(247,241,227,.3)" d="M24 4v40"/><ellipse style="fill:rgba(255,255,255,.22);stroke:none" cx="15.5" cy="12" rx="7" ry="3.8" transform="rotate(-26 15.5 12)"/><circle style="fill:url(#globeDot);stroke:rgba(247,241,227,.5)" cx="34.5" cy="31" r="3.2"/><circle style="fill:rgba(255,255,255,.8);stroke:none" cx="33.5" cy="30" r=".9"/></svg></span></span><h3>Fair protection, in every language</h3>
           <p><b>What I led</b>Improving protection where it was weakest, guided by local experts who know how each community really speaks and shares.</p>
           <p class="changed"><b>What changed</b>Safety improved in places usually served last, without giving up privacy to get there.</p></article>
@@ -1392,7 +1484,7 @@ section>.wrap{position:relative;z-index:1}
       <div class="leadership-grid">
         <div class="leadership-intro rv">
           <h2>Executive <span class="light">leadership.</span></h2>
-          <p class="leadership-opening">When a platform decision could affect many people, someone has to help the team decide what to do, do it well, and check whether it worked. <strong>That is the work I have led.</strong></p>
+          <p class="leadership-opening">When a platform decision could affect many people, the team has to do three things well. Decide what to do. Do it. Then check whether it worked. <strong>That is the work I have led.</strong></p>
           <p class="leadership-note">I lead where judgement matters most. Pressure is high, facts are moving, and people are affected.</p>
           <div class="leadership-actions">
             <a class="btn btn-warm btn-sm magnetic" href="#contact">
@@ -1424,7 +1516,7 @@ section>.wrap{position:relative;z-index:1}
             <span class="n">/ 03</span>
             <div>
               <h3>Protecting people at scale</h3>
-              <p>Warning signs spotted and acted on against organised abuse, scams, false stories and serious harm.</p>
+              <p>Warning signs spotted and acted on against violence and incitement, harassment, scams and false stories.</p>
             </div>
           </li>
           <li class="rv">
@@ -1473,7 +1565,7 @@ section>.wrap{position:relative;z-index:1}
   <!-- OFFER: hire, speak, consult -->
   <section class="chapter-light" id="offer">
     <div class="wrap">
-      <div class="sec-top rv"><span class="mono">06. The offer</span><span class="rule" aria-hidden="true"></span><span class="side">You have seen the work, and how I lead. Three ways to work together. Pick the one that fits.</span></div>
+      <div class="sec-top rv"><span class="mono">06. The offer</span><span class="rule" aria-hidden="true"></span><span class="side">Three separate ways to work together. Pick the one that fits you.</span></div>
       <h2 class="rv" style="margin-bottom:clamp(38px,6vh,60px)">Hire. Speak. <span class="light">Consult.</span></h2>
       <div class="offer-grid">
         <article class="offer-card rv" id="offer-hire">
@@ -1542,7 +1634,7 @@ section>.wrap{position:relative;z-index:1}
     <div class="wrap">
       <p class="mono rv">08. Contact</p>
       <h2 class="rv">What is <span class="light">keeping you up at night?</span></h2>
-      <p class="lead rv">Hiring, booking a talk, or asking for a consult, start with the story so far. A note on LinkedIn is enough. Expect a reply like a person, not a brochure.</p>
+      <p class="lead rv">Whatever brought you here, start with the story so far. A note on LinkedIn is enough. Expect a reply like a person, not a brochure.</p>
       <div class="cta-actions rv">
         <a class="btn btn-warm btn-big cta-big magnetic" href="https://www.linkedin.com/in/issabuka" target="_blank" rel="noopener">
           <span class="roll"><span>Say hello on LinkedIn</span><span>Say hello on LinkedIn</span></span>
