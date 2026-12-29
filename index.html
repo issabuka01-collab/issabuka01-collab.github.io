@@ -5,7 +5,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2R0RM47HXJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){dataLayer.push(arguments)}
   gtag('js', new Date());
   gtag('config', 'G-2R0RM47HXJ');
 </script>
@@ -90,7 +90,7 @@
       "description": "Issa Buka helps platform leaders turn hard trust and safety, policy and AI risk calls into clear rules, fair decisions and measured results. Hire, book a talk, or consult.",
       "url": "https://issabuka.com/",
       "inLanguage": "en",
-      "dateModified":"2026-12-29",
+      "dateModified": "2026-12-29",
       "isPartOf": { "@id": "https://issabuka.com/#website" },
       "about": { "@id": "https://issabuka.com/#issa-buka" },
       "mainEntity": { "@id": "https://issabuka.com/#issa-buka" },
@@ -110,7 +110,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    ISSA BUKA — design system
@@ -154,7 +154,10 @@
   --muted:rgba(247,241,227,.8);
   --line:rgba(247,241,227,.18);
   --line-l:rgba(247,241,227,.18);
-  --display:"Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  /* One type system: Playfair Display 500 for headlines only,
+     Archivo 400/500/600 for everything else, IBM Plex Mono
+     inside the trust.js panel and nowhere else. */
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
   --sans:"Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --pad:clamp(20px,4.5vw,64px);
@@ -174,6 +177,7 @@ body{
 a{color:inherit}
 img{max-width:100%;display:block}
 button{font-family:inherit}
+strong,b{font-weight:600}
 :focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -197,12 +201,12 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;color:var(--paper);
   transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
 header.scrolled{background:rgba(7,34,39,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line-l)}
 .nav{display:flex;align-items:center;gap:28px;min-height:72px}
-.wordmark{font-family:var(--display);font-weight:620;letter-spacing:-.03em;font-size:1.3rem;
-  text-decoration:none;white-space:nowrap;padding:10px 0;font-variation-settings:"wdth" 90}
-.wordmark em{font-style:normal;font-weight:330;color:var(--warm-soft)}
-.wordmark sup{font-family:var(--mono);font-size:.58rem;font-weight:400;letter-spacing:.08em;margin-right:8px;color:rgba(241,237,226,.6)}
+.wordmark{font-family:var(--display);font-weight:500;letter-spacing:-.01em;font-size:1.3rem;
+  text-decoration:none;white-space:nowrap;padding:10px 0}
+.wordmark em{font-style:italic;font-weight:500;color:var(--warm-soft)}
+.wordmark sup{font-family:var(--sans);font-size:.58rem;font-weight:400;letter-spacing:.08em;margin-right:8px;color:rgba(241,237,226,.6)}
 .nav-links{display:flex;gap:6px;margin-left:auto}
-.nav-links a{position:relative;text-decoration:none;font-size:.95rem;font-weight:560;padding:10px 14px;color:rgba(241,237,226,.82)}
+.nav-links a{position:relative;text-decoration:none;font-size:.95rem;font-weight:600;padding:10px 14px;color:rgba(241,237,226,.82)}
 .nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:1.5px;background:var(--warm);
   transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav-links a:hover{color:var(--paper)}
@@ -211,7 +215,7 @@ header.scrolled{background:rgba(7,34,39,.88);backdrop-filter:blur(16px);-webkit-
 
 /* ---------- the one action: magnetic pill, rolling text (CTA.gallery) ---------- */
 .btn{position:relative;display:inline-flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer;
-  font-weight:680;font-size:.98rem;letter-spacing:-.01em;font-variation-settings:"wdth" 104;
+  font-weight:600;font-size:.98rem;letter-spacing:-.01em;
   padding:17px 30px;border-radius:999px;border:1px solid transparent;overflow:hidden;will-change:transform}
 .btn .roll{display:block;overflow:hidden;height:1.35em;line-height:1.35}
 .btn .roll span{display:block;transition:transform .5s var(--ease)}
@@ -237,27 +241,27 @@ header.scrolled{background:rgba(7,34,39,.88);backdrop-filter:blur(16px);-webkit-
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;
   gap:clamp(32px,6vw,96px);align-items:center;
   min-height:100svh;padding-top:128px;padding-bottom:clamp(88px,12vh,132px)}
-.mono{font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
-.hero .mono{color:var(--warm-soft);display:flex;align-items:center;gap:14px;margin:0 0 30px}
-.hero .mono::before{content:"";width:44px;height:1px;background:var(--warm)}
-h1{font-family:var(--display);margin:0;font-weight:580;line-height:.92;letter-spacing:-.045em;
-  font-size:clamp(3.4rem,5.6vw,5.9rem);font-variation-settings:"opsz" 96,"wdth" 88}
+.label{font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.hero .label{color:var(--warm-soft);display:flex;align-items:center;gap:14px;margin:0 0 30px}
+.hero .label::before{content:"";width:44px;height:1px;background:var(--warm)}
+h1{font-family:var(--display);margin:0;font-weight:500;line-height:.92;letter-spacing:-.01em;
+  font-size:clamp(3.4rem,5.6vw,5.9rem)}
 h1 .line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
 h1 .line>span{display:block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
 h1 .line:nth-child(2)>span{animation-delay:.12s}
-h1 .light{font-weight:320;color:var(--warm-soft)}
+h1 .light{font-weight:500;color:var(--warm-soft)}
 @keyframes rise{to{transform:translateY(0)}}
-.hero-role{font-family:var(--display);font-weight:380;font-size:clamp(1.4rem,2.6vw,1.95rem);
+.hero-role{font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,2.6vw,1.95rem);
   line-height:1.3;letter-spacing:-.02em;margin:34px 0 0;max-width:32ch;
   opacity:0;animation:fadeUp 1s var(--ease) .45s forwards}
-.hero-role strong{font-weight:650}
+.hero-role strong{font-weight:500}
 .hero-sub{margin:18px 0 0;max-width:50ch;color:rgba(241,237,226,.74);
   opacity:0;animation:fadeUp 1s var(--ease) .58s forwards}
 .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:38px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .alive-toggle{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;
   background:rgba(241,237,226,.1);border:1px solid var(--line-l)}
-.alive-toggle button{border:0;cursor:pointer;font-weight:680;font-size:.84rem;min-height:2.25rem;
+.alive-toggle button{border:0;cursor:pointer;font-weight:600;font-size:.84rem;min-height:2.25rem;
   padding:8px 18px;border-radius:999px;background:transparent;color:rgba(241,237,226,.72);transition:background .25s,color .25s}
 .alive-toggle button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
 
@@ -279,13 +283,13 @@ body.still .portrait .arch,body.still .marquee-track{animation:none!important}
 
 /* quiet word line lower down the page */
 .marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite;will-change:transform}
-.marquee-track span{font-family:var(--display);font-weight:600;letter-spacing:-.04em;line-height:.95;
+.marquee-track span{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:.95;
   font-size:clamp(3.2rem,7.5vw,6.8rem);white-space:nowrap;padding-right:.45em;
-  font-variation-settings:"opsz" 96,"wdth" 86}
+  }
 .marquee-track .outline{color:transparent;-webkit-text-stroke:1.5px rgba(214,198,164,.75)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .scroll-cue{position:absolute;z-index:3;right:var(--pad);bottom:38px;
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(241,237,226,.6);
+  font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(241,237,226,.6);
   display:flex;align-items:center;gap:10px}
 .scroll-cue i{display:block;width:1px;height:38px;background:linear-gradient(180deg,var(--warm),transparent);
   animation:cue 2.2s var(--ease) infinite;transform-origin:top}
@@ -295,42 +299,42 @@ body.still .portrait .arch,body.still .marquee-track{animation:none!important}
 section{padding:clamp(84px,13vh,150px) 0}
 .chapter-light,.chapter-paper{background:var(--background);color:var(--paper)}
 .sec-top{display:flex;align-items:baseline;gap:22px;margin-bottom:clamp(40px,7vh,72px)}
-.sec-top .mono{color:var(--rust)}
+.sec-top .label{color:var(--rust)}
 .sec-top .rule{flex:1;height:1px;background:var(--line);align-self:center}
 .sec-top .side{color:var(--muted);font-size:.95rem;max-width:38ch;text-align:right}
-h2{font-family:var(--display);margin:0;font-weight:560;line-height:1;letter-spacing:-.04em;
-  font-size:clamp(2.9rem,6.4vw,5.4rem);font-variation-settings:"opsz" 80,"wdth" 90}
-h2 .light{font-weight:320;color:var(--teal-bright)}
+h2{font-family:var(--display);margin:0;font-weight:500;line-height:1;letter-spacing:-.01em;
+  font-size:clamp(2.9rem,6.4vw,5.4rem)}
+h2 .light{font-weight:500;color:var(--teal-bright)}
 /* visible by default — reveal is motion only, never a gate on content */
 .rv{transform:translateY(26px);transition:transform .9s var(--ease)}
 .rv.in{transform:none}
 
 /* manifesto — Rauno statement, words light up on scroll (Scrolltide) */
-.manifesto{font-family:var(--display);font-weight:460;letter-spacing:-.032em;line-height:1.22;
-  font-size:clamp(2rem,4.6vw,3.9rem);max-width:23ch;margin:0;font-variation-settings:"opsz" 64,"wdth" 94}
+.manifesto{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.22;
+  font-size:clamp(2rem,4.6vw,3.9rem);max-width:23ch;margin:0}
 .manifesto .w{opacity:.52;transition:opacity .35s linear}
 .manifesto .w.on{opacity:1}
-.manifesto .w.accent{color:var(--teal-bright);font-weight:640}
+.manifesto .w.accent{color:var(--teal-bright);font-weight:600}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,84px);margin-top:clamp(48px,8vh,84px);align-items:start;
   border-top:2px solid rgba(247,241,227,.35);padding-top:clamp(32px,5vh,52px)}
 .about-body{margin:0;color:var(--muted);max-width:54ch;font-size:1.08rem}
-.about-body strong{color:var(--paper);font-weight:650}
+.about-body strong{color:var(--paper);font-weight:600}
 
 /* the work behind trust — plain language proof, editorial columns */
 .trust-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,96px);
   margin-top:clamp(44px,7vh,72px);align-items:start}
-.trust-lead{font-family:var(--display);font-weight:480;letter-spacing:-.03em;line-height:1.18;
+.trust-lead{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.18;
   font-size:clamp(1.85rem,3.4vw,2.9rem);margin:0;max-width:17ch;
-  font-variation-settings:"opsz" 64,"wdth" 94}
+  }
 .trust-body{display:grid;gap:26px}
 .trust-body p{margin:0;color:var(--muted);max-width:56ch;font-size:1.08rem}
-.trust-body strong{color:var(--paper);font-weight:650}
+.trust-body strong{color:var(--paper);font-weight:600}
 .trust-close{display:flex;flex-wrap:wrap;gap:.2em .55em;margin:clamp(48px,8vh,80px) 0 0;
   padding-top:clamp(28px,4vh,40px);border-top:1px solid var(--line);
-  font-family:var(--display);font-weight:560;letter-spacing:-.03em;line-height:1.12;
-  font-size:clamp(1.65rem,3.4vw,2.7rem);font-variation-settings:"opsz" 64,"wdth" 92}
-.trust-close .light{font-family:var(--serif);font-style:italic;font-weight:400;
-  color:var(--warm-soft);letter-spacing:-.015em}
+  font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.12;
+  font-size:clamp(1.65rem,3.4vw,2.7rem)}
+.trust-close .light{font-family:var(--display);font-style:italic;font-weight:500;
+  color:var(--warm-soft);letter-spacing:-.01em}
 @media (max-width:980px){
   .trust-grid{grid-template-columns:1fr}
   .trust-lead{max-width:24ch}
@@ -344,9 +348,9 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
   transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease)}
 .path:hover::before,.path:focus-visible::before{transform:scaleY(1)}
 .path:hover,.path:focus-visible{color:var(--paper)}
-.path .n{font-family:var(--mono);font-size:.85rem;color:var(--rust);transition:color .3s}
+.path .n{font-family:var(--sans);font-size:.85rem;color:var(--rust);transition:color .3s}
 .path:hover .n{color:var(--warm)}
-.path h3{font-family:var(--display);font-weight:580;letter-spacing:-.032em;line-height:1.05;margin:0;
+.path h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.05;margin:0;
   font-size:clamp(1.9rem,4.2vw,3.3rem);transition:transform .5s var(--ease)}
 .path:hover h3{transform:translateX(14px)}
 .path p{margin:8px 0 0;color:var(--muted);max-width:58ch;transition:color .3s,transform .5s var(--ease)}
@@ -363,12 +367,12 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 .exp-item{border-bottom:1px solid var(--line)}
 .exp-head{width:100%;display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;
   background:none;border:0;cursor:pointer;text-align:left;color:inherit;padding:26px 6px;min-height:2.75rem}
-.exp-head .n{font-family:var(--mono);font-size:.85rem;color:var(--rust)}
-.exp-head h3{font-family:var(--display);font-weight:580;letter-spacing:-.028em;margin:0;line-height:1.1;
+.exp-head .n{font-family:var(--sans);font-size:.85rem;color:var(--rust)}
+.exp-head h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;margin:0;line-height:1.1;
   font-size:clamp(1.55rem,3vw,2.3rem);transition:transform .45s var(--ease),color .3s}
 .exp-head:hover h3{transform:translateX(10px);color:var(--warm-soft)}
 .exp-head .plus{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
-  font-size:1.25rem;font-weight:300;transition:transform .5s var(--ease),background .3s,color .3s}
+  font-size:1.25rem;font-weight:400;transition:transform .5s var(--ease),background .3s,color .3s}
 .exp-item.open .plus{transform:rotate(45deg);background:var(--warm);color:var(--ink)}
 .exp-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
 .exp-item.open .exp-body{grid-template-rows:1fr}
@@ -380,8 +384,8 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 .prin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-l)}
 .prin{padding:34px 30px 8px 0}
 .prin+.prin{border-left:1px solid var(--line-l);padding-left:30px}
-.prin .mono{color:var(--rust)}
-.prin h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.08;
+.prin .label{color:var(--rust)}
+.prin h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.08;
   font-size:clamp(1.7rem,2.8vw,2.4rem);margin:16px 0 12px}
 .prin p{margin:0;color:var(--muted);max-width:34ch}
 
@@ -389,14 +393,14 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 .leadership-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,7vw,110px);align-items:start}
 .leadership-intro{position:sticky;top:120px}
 .leadership-opening{color:var(--paper);font-size:1.14rem;line-height:1.62;max-width:42ch;margin:28px 0 0}
-.leadership-opening strong{color:var(--warm-soft);font-weight:650}
+.leadership-opening strong{color:var(--warm-soft);font-weight:600}
 .leadership-note{color:var(--muted);max-width:42ch;margin:18px 0 0}
 .leadership-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .leadership-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .leadership-list li{display:grid;grid-template-columns:56px 1fr;gap:18px;
   padding:clamp(24px,3.6vh,34px) 6px;border-bottom:1px solid var(--line)}
-.leadership-list .n{font-family:var(--mono);font-size:.85rem;color:var(--warm);padding-top:10px}
-.leadership-list h3{font-family:var(--display);font-weight:560;letter-spacing:-.03em;line-height:1.08;
+.leadership-list .n{font-family:var(--sans);font-size:.85rem;color:var(--warm);padding-top:10px}
+.leadership-list h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.08;
   font-size:clamp(1.65rem,3vw,2.35rem);margin:0}
 .leadership-list p{margin:10px 0 0;color:var(--muted);max-width:54ch;font-size:1.05rem}
 @media (max-width:980px){
@@ -410,7 +414,7 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 /* speaking — dark chapter, oversized list */
 .speaking{position:relative;color:var(--paper);overflow:hidden;
   background:var(--background)}
-.speaking .sec-top .mono{color:var(--warm)}
+.speaking .sec-top .label{color:var(--warm)}
 .speaking .sec-top .rule{background:var(--line-l)}
 .speaking .sec-top .side{color:rgba(241,237,226,.65)}
 .speaking h2 .light{color:var(--warm-soft)}
@@ -420,8 +424,8 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 .topic::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s;
   background:linear-gradient(90deg,rgba(183,163,126,.14),rgba(13,58,62,.18) 60%,transparent)}
 .topic:hover::before,.topic:focus-visible::before{opacity:1}
-.topic .n{font-family:var(--mono);font-size:.85rem;color:var(--warm)}
-.topic h3{font-family:var(--display);font-weight:540;letter-spacing:-.034em;line-height:1.08;margin:0;
+.topic .n{font-family:var(--sans);font-size:.85rem;color:var(--warm)}
+.topic h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.08;margin:0;
   font-size:clamp(1.8rem,4vw,3.1rem);transition:transform .5s var(--ease)}
 .topic:hover h3{transform:translateX(14px)}
 .topic p{margin:8px 0 0;color:rgba(241,237,226,.78);max-width:60ch;transition:transform .5s var(--ease)}
@@ -433,7 +437,7 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 /* ---------- CTA chapter: one action, huge (CTA.gallery) ---------- */
 .cta{position:relative;text-align:center;color:var(--paper);overflow:hidden;
   background:var(--background)}
-.cta .mono{color:var(--warm-soft)}
+.cta .label{color:var(--warm-soft)}
 .cta h2{font-size:clamp(3.2rem,8.2vw,7.6rem);margin:26px auto 0;max-width:14ch}
 .cta h2 .light{color:var(--warm-soft)}
 .cta p.lead{color:rgba(241,237,226,.74);max-width:52ch;margin:28px auto 0;font-size:1.08rem}
@@ -445,14 +449,14 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 .contact-form{max-width:760px;margin:clamp(44px,7vh,64px) auto 0;text-align:left;
   background:linear-gradient(155deg,#0d3a3e,var(--secondary) 60%,#072227);
   border:1px solid var(--line-l);border-radius:28px;padding:clamp(28px,4.5vw,48px)}
-.contact-form h3{font-family:var(--display);font-weight:700;letter-spacing:-.014em;
-  font-variation-settings:"wdth" 73;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.05;margin:0}
-.contact-form h3 .light{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--warm-soft)}
+.contact-form h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;
+  font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.05;margin:0}
+.contact-form h3 .light{font-family:var(--display);font-style:italic;font-weight:500;color:var(--warm-soft)}
 .contact-form .form-note{color:var(--muted);margin:14px 0 30px;max-width:52ch}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .field{display:grid;gap:9px}
 .field.full{grid-column:1/-1}
-.field label{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.14em;
+.field label{font-family:var(--sans);font-size:.74rem;font-weight:500;letter-spacing:.14em;
   text-transform:uppercase;color:var(--warm-soft)}
 .field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--paper);
   background:rgba(7,34,39,.55);border:1px solid rgba(247,241,227,.28);border-radius:14px;
@@ -470,8 +474,8 @@ h2 .light{font-weight:320;color:var(--teal-bright)}
 @media (max-width:720px){.form-grid{grid-template-columns:1fr}.contact-form{border-radius:22px}}
 .cta-routes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;margin-top:56px;
   padding-top:34px;border-top:1px solid var(--line-l)}
-.cta-routes a{position:relative;text-decoration:none;font-weight:620;padding:8px 2px;color:rgba(241,237,226,.88)}
-.cta-routes a small{display:block;font-weight:480;color:rgba(241,237,226,.7);font-size:.88rem;margin-top:2px}
+.cta-routes a{position:relative;text-decoration:none;font-weight:600;padding:8px 2px;color:rgba(241,237,226,.88)}
+.cta-routes a small{display:block;font-weight:400;color:rgba(241,237,226,.7);font-size:.88rem;margin-top:2px}
 .cta-routes a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--warm);
   transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .cta-routes a:hover::after{transform:scaleX(1);transform-origin:left}
@@ -485,13 +489,13 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
 .foot-in{position:relative;z-index:1}
 .foot-top{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(36px,6vw,90px);align-items:end;
   padding-bottom:clamp(44px,7vh,72px);border-bottom:1px solid var(--line-l)}
-.foot-top .mono{color:var(--warm-soft);margin:0 0 20px}
+.foot-top .label{color:var(--warm-soft);margin:0 0 20px}
 .foot-top h2{font-size:clamp(2.8rem,6vw,5.2rem)}
 .foot-top h2 .light{color:var(--warm-soft)}
 .foot-top p.lead{color:rgba(241,237,226,.7);max-width:46ch;margin:20px 0 0}
 .foot-actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .foot-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px;padding:clamp(42px,6vh,62px) 0}
-.foot-cols h3{margin:0 0 18px;font-family:var(--mono);font-size:.72rem;font-weight:500;
+.foot-cols h3{margin:0 0 18px;font-family:var(--sans);font-size:.72rem;font-weight:500;
   letter-spacing:.16em;text-transform:uppercase;color:rgba(241,237,226,.66)}
 .foot-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .foot-cols a{position:relative;display:inline-block;padding:6px 0;text-decoration:none;color:rgba(241,237,226,.86)}
@@ -502,16 +506,16 @@ footer::before{content:"";position:absolute;inset:0;pointer-events:none;
 .foot-cols p{margin:0;color:rgba(241,237,226,.68);max-width:36ch}
 .foot-base{display:flex;flex-wrap:wrap;gap:14px 38px;align-items:center;justify-content:space-between;
   border-top:1px solid var(--line-l);padding:24px 0 8px;font-size:.88rem;color:rgba(241,237,226,.7)}
-.to-top{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:680;color:rgba(241,237,226,.88);padding:8px 0}
+.to-top{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;color:rgba(241,237,226,.88);padding:8px 0}
 .to-top .disc{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-l);display:grid;place-items:center;
   transition:background .35s,color .35s,transform .5s var(--ease)}
 .to-top:hover .disc{background:var(--warm);color:var(--ink);transform:translateY(-4px)}
-.foot-name{font-family:var(--display);font-weight:620;letter-spacing:-.045em;line-height:.82;
+.foot-name{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:.82;
   font-size:clamp(4.6rem,14.2vw,13.5rem);white-space:nowrap;text-align:center;
   color:transparent;-webkit-text-stroke:1.5px rgba(214,198,164,.42);
   margin:26px 0 0;transform:translateY(.24em);user-select:none;
-  font-variation-settings:"opsz" 96,"wdth" 84}
-.foot-name .fill{color:var(--paper);-webkit-text-stroke:0;font-weight:330}
+  }
+.foot-name .fill{color:var(--paper);-webkit-text-stroke:0;font-weight:500}
 footer{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 
 /* ---------- bento grids (bentogrids.com inspiration) ----------
@@ -527,10 +531,10 @@ footer{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0
   animation:drift 11s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-9%,12%) scale(1.16)}}
 body.still .tile .glow{animation:none!important}
-.tile .n{font-family:var(--mono);font-size:.82rem;letter-spacing:.1em}
-.tile h3{font-family:var(--display);font-weight:580;letter-spacing:-.032em;line-height:1.04;
+.tile .n{font-family:var(--sans);font-size:.82rem;letter-spacing:.1em}
+.tile h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:1.04;
   margin:auto 0 0;padding-top:56px;font-size:clamp(1.9rem,3.4vw,2.9rem);
-  font-variation-settings:"opsz" 64,"wdth" 92}
+  }
 .tile p{margin:14px 0 0;max-width:46ch;font-size:1.02rem}
 .tile .go{position:absolute;top:26px;right:26px;width:54px;height:54px;border-radius:50%;
   display:grid;place-items:center;font-size:1.25rem;border:1px solid currentColor;opacity:.85;
@@ -566,30 +570,29 @@ a.tile:hover .go{transform:rotate(-38deg)}
 
 
 /* ---------- editorial layer (lomavc.com inspiration) ----------
-   Venture firm restraint: generous air, a serif italic answering
-   the grotesque, ruled index rows, motion that settles slowly. */
-:root{--serif:"Playfair Display",Georgia,"Times New Roman",serif}
+   Venture firm restraint: generous air, ruled index rows,
+   motion that settles slowly. */
 section{padding:clamp(104px,16vh,184px) 0}
-.nav-links a{font-family:var(--mono);font-size:.78rem;font-weight:500;
+.nav-links a{font-family:var(--sans);font-size:.78rem;font-weight:500;
   letter-spacing:.14em;text-transform:uppercase}
-.wordmark em{font-family:var(--serif);font-style:italic;font-weight:400;
+.wordmark em{font-family:var(--display);font-style:italic;font-weight:500;
   font-size:1.12em;letter-spacing:-.01em}
 h1 .light,h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light{
-  font-family:var(--serif);font-style:italic;font-weight:380;
-  letter-spacing:-.018em;font-size:1.04em}
-.manifesto .w.accent{font-family:var(--serif);font-style:italic;font-weight:480;
-  font-size:1.05em;letter-spacing:-.015em}
-.hero-role{font-weight:360}
-.hero-role strong{font-weight:640}
+  font-family:var(--display);font-style:italic;font-weight:500;
+  letter-spacing:-.01em;font-size:1.04em}
+.manifesto .w.accent{font-family:var(--display);font-style:italic;font-weight:500;
+  font-size:1.05em;letter-spacing:-.01em}
+.hero-role{font-weight:500}
+.hero-role strong{font-weight:500}
 .sec-top{padding-top:18px;border-top:1px solid var(--line)}
 .speaking .sec-top{border-top-color:var(--line-l)}
-.sec-top .mono{letter-spacing:.18em}
+.sec-top .label{letter-spacing:.18em}
 .rv{transform:translateY(34px);transition:transform 1.15s var(--ease)}
 .tile{border-radius:22px}
-.tile h3{font-weight:540}
-.topic h3,.path h3{font-weight:520}
-.prin h3{font-weight:560}
-.foot-name .fill{font-family:var(--serif);font-style:italic;font-weight:380}
+.tile h3{font-weight:500}
+.topic h3,.path h3{font-weight:500}
+.prin h3{font-weight:500}
+.foot-name .fill{font-family:var(--display);font-style:italic;font-weight:500}
 .portrait .arch img{animation:settle 2.4s var(--ease) both}
 @keyframes settle{from{transform:scale(1.14)}to{transform:scale(1.06)}}
 body.still .portrait .arch img{animation:none}
@@ -599,34 +602,34 @@ body.still .portrait .arch img{animation:none}
 }
 
 
-/* ---------- headline type: condensed bold + italic serif ----------
-   Cream condensed grotesque carries the statement; a high-contrast
-   italic serif in mustard answers it, line by line. */
-h1,h2,.cta h2,.foot-top h2{font-weight:740;letter-spacing:-.016em;
-  font-variation-settings:"wdth" 69}
+/* ---------- headline accents ----------
+   Playfair carries every headline at one weight; the italic
+   mustard accent answers it, line by line. */
+h1,h2,.cta h2,.foot-top h2{font-weight:500;letter-spacing:-.01em;
+  }
 h1{line-height:.98}
 h2{line-height:1.02}
 h1 .light,h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light,
 .trust-close .light,.foot-name .fill{
-  font-family:var(--serif);font-style:italic;font-weight:500;
-  letter-spacing:-.004em;font-size:1.05em;color:var(--warm-soft);
-  font-variation-settings:normal}
+  font-family:var(--display);font-style:italic;font-weight:500;
+  letter-spacing:-.01em;font-size:1.05em;color:var(--warm-soft);
+  }
 .tile h3,.topic h3,.path h3,.exp-head h3,.prin h3,.leadership-list h3,
 .trust-lead,.trust-close,.marquee-track span{
-  font-weight:700;letter-spacing:-.014em;font-variation-settings:"wdth" 73}
-.manifesto{font-weight:640;letter-spacing:-.012em;font-variation-settings:"wdth" 78}
-.manifesto .w.accent{font-family:var(--serif);font-style:italic;font-weight:560;
-  font-size:1.07em;letter-spacing:-.004em;color:var(--warm-soft);
-  font-variation-settings:normal}
-.wordmark{font-weight:750;letter-spacing:-.012em;font-variation-settings:"wdth" 72}
-.wordmark em{font-family:var(--serif);font-style:italic;font-weight:500;
+  font-weight:500;letter-spacing:-.01em}
+.manifesto{font-weight:500;letter-spacing:-.01em}
+.manifesto .w.accent{font-family:var(--display);font-style:italic;font-weight:500;
+  font-size:1.07em;letter-spacing:-.01em;color:var(--warm-soft);
+  }
+.wordmark{font-weight:500;letter-spacing:-.01em}
+.wordmark em{font-family:var(--display);font-style:italic;font-weight:500;
   font-size:1.14em;letter-spacing:0;color:var(--warm-soft);
-  font-variation-settings:normal}
-.hero-role{font-weight:400;letter-spacing:-.012em;font-variation-settings:"wdth" 86}
-.hero-role strong{font-weight:720}
-.btn{font-weight:720;font-variation-settings:"wdth" 88}
-.foot-name{font-weight:740;letter-spacing:-.014em;font-variation-settings:"wdth" 68}
-.hero .mono,.sec-top .mono{color:var(--warm-soft)}
+  }
+.hero-role{font-weight:500;letter-spacing:-.01em}
+.hero-role strong{font-weight:500}
+.btn{font-weight:600}
+.foot-name{font-weight:500;letter-spacing:-.01em}
+.hero .label,.sec-top .label{color:var(--warm-soft)}
 
 /* ---------- responsive ---------- */
 @media (max-width:980px){
@@ -685,7 +688,7 @@ h1 .light,h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light,
   --max:1240px;
   --pad:clamp(22px,5vw,72px);
 }
-body{font-size:17px;line-height:1.7;letter-spacing:0;font-weight:340}
+body{font-size:17px;line-height:1.7;letter-spacing:0;font-weight:400}
 body::after{display:none}                 /* no film grain */
 #cursor{display:none}                     /* no custom cursor */
 #progress{height:2px;background:var(--warm);opacity:.85}
@@ -694,15 +697,15 @@ body::after{display:none}                 /* no film grain */
 /* header — quiet, hairline when scrolled */
 header.scrolled{background:rgba(6,32,38,.92);border-bottom-color:var(--line)}
 .nav{min-height:68px}
-.wordmark{font-family:var(--serif);font-weight:500;font-size:1.45rem;letter-spacing:.01em;font-variation-settings:normal}
+.wordmark{font-family:var(--display);font-weight:500;font-size:1.45rem;letter-spacing:.01em}
 .wordmark sup{display:none}
 .wordmark em{font-size:1em;color:var(--paper)}
 .nav-links a{font-size:.72rem;letter-spacing:.18em;color:rgba(247,241,227,.68);padding:10px 16px}
 .nav-links a::after{left:16px;right:16px;height:1px;background:var(--warm)}
 
 /* buttons — formal, small radius, no rolling text */
-.btn{border-radius:3px;padding:15px 28px;font-weight:560;font-size:.82rem;
-  letter-spacing:.14em;text-transform:uppercase;font-variation-settings:normal;
+.btn{border-radius:3px;padding:15px 28px;font-weight:600;font-size:.82rem;
+  letter-spacing:.14em;text-transform:uppercase;
   transition:background .35s,color .35s,border-color .35s}
 .btn .roll{height:auto}
 .btn .roll span{transition:none}
@@ -729,15 +732,15 @@ header.scrolled{background:rgba(6,32,38,.92);border-bottom-color:var(--line)}
 .hero-shade{display:none}
 .hero-grid{min-height:0;padding-top:clamp(132px,17vh,168px);padding-bottom:clamp(80px,11vh,120px);
   grid-template-columns:1.05fr .95fr;gap:clamp(44px,7vw,104px)}
-.hero .mono{color:var(--warm-soft);font-size:.72rem;letter-spacing:.22em;margin-bottom:36px}
-.hero .mono::before{width:36px;background:var(--warm)}
-h1{font-family:var(--serif);font-weight:480;font-size:clamp(3rem,5.4vw,4.9rem);
-  line-height:1.08;letter-spacing:-.005em;font-variation-settings:normal}
+.hero .label{color:var(--warm-soft);font-size:.72rem;letter-spacing:.22em;margin-bottom:36px}
+.hero .label::before{width:36px;background:var(--warm)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(3rem,5.4vw,4.9rem);
+  line-height:1.08;letter-spacing:-.01em}
 h1 .line>span{transform:none;animation:none}
-h1 .light{font-size:1em;color:var(--warm-soft);font-weight:460}
-.hero-role{font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:420;
-  line-height:1.45;max-width:34ch;margin-top:40px;animation:none;opacity:1;font-variation-settings:normal}
-.hero-role strong{font-weight:560;color:var(--warm-soft)}
+h1 .light{font-size:1em;color:var(--warm-soft);font-weight:500}
+.hero-role{font-family:var(--display);font-size:clamp(1.35rem,2.2vw,1.7rem);font-weight:500;
+  line-height:1.45;max-width:34ch;margin-top:40px;animation:none;opacity:1}
+.hero-role strong{font-weight:500;color:var(--warm-soft)}
 .hero-sub{margin-top:20px;max-width:52ch;color:var(--muted);animation:none;opacity:1}
 .hero-ctas{margin-top:44px;gap:16px}
 
@@ -753,22 +756,22 @@ h1 .light{font-size:1em;color:var(--warm-soft);font-weight:460}
 /* chapters — measured scale, serif headlines, hairlines */
 section{padding:clamp(88px,13vh,140px) 0}
 .sec-top{border-top:1px solid var(--line);padding-top:20px;margin-bottom:clamp(44px,7vh,68px)}
-.sec-top .mono{font-size:.72rem;letter-spacing:.22em;color:var(--warm-soft)}
-.sec-top .side{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--muted)}
-h2{font-family:var(--serif);font-weight:480;font-size:clamp(2.5rem,4.6vw,3.9rem);
-  line-height:1.12;letter-spacing:-.005em;font-variation-settings:normal}
-h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light{font-size:1em;font-weight:460}
+.sec-top .label{font-size:.72rem;letter-spacing:.22em;color:var(--warm-soft)}
+.sec-top .side{font-family:var(--sans);font-style:italic;font-size:1.02rem;color:var(--muted)}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(2.5rem,4.6vw,3.9rem);
+  line-height:1.12;letter-spacing:-.01em}
+h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light{font-size:1em;font-weight:500}
 .rv{transform:translateY(14px);transition:transform .9s var(--ease)}
-.manifesto{font-family:var(--serif);font-weight:460;font-size:clamp(1.9rem,3.8vw,3.1rem);
-  line-height:1.32;letter-spacing:0;max-width:26ch;font-variation-settings:normal}
+.manifesto{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,3.8vw,3.1rem);
+  line-height:1.32;letter-spacing:0;max-width:26ch}
 .manifesto .w{opacity:1}
 .manifesto .w.accent{font-size:1em;font-weight:500}
 .about-grid{border-top:1px solid var(--line)}
 .about-body,.trust-body p{font-size:1.02rem}
-.trust-lead{font-family:var(--serif);font-weight:460;font-size:clamp(1.6rem,2.8vw,2.3rem);
-  line-height:1.35;font-variation-settings:normal}
-.trust-close{font-family:var(--serif);font-weight:480;font-size:clamp(1.45rem,2.8vw,2.2rem);
-  font-variation-settings:normal}
+.trust-lead{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,2.8vw,2.3rem);
+  line-height:1.35}
+.trust-close{font-family:var(--display);font-weight:500;font-size:clamp(1.45rem,2.8vw,2.2rem);
+  }
 .trust-close .light{font-size:1em}
 
 /* tiles — flat panels with a hairline, no glow or lift */
@@ -779,9 +782,9 @@ h2 .light,.cta h2 .light,.foot-top h2 .light,.speaking h2 .light{font-size:1em;f
 .tile:hover{transform:none;box-shadow:inset 0 0 0 1px rgba(183,163,126,.45);
   background:rgba(247,241,227,.045)}
 .tile .glow{display:none}
-.tile .n{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--warm-soft);letter-spacing:.04em}
-.tile h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.65rem,2.8vw,2.3rem);
-  line-height:1.18;letter-spacing:0;padding-top:36px;font-variation-settings:normal}
+.tile .n{font-family:var(--sans);font-style:normal;font-weight:500;font-size:1rem;color:var(--warm-soft);letter-spacing:.04em}
+.tile h3{font-family:var(--display);font-weight:500;font-size:clamp(1.65rem,2.8vw,2.3rem);
+  line-height:1.18;letter-spacing:0;padding-top:36px}
 .tile p{color:var(--muted);font-size:.99rem}
 .tile .go{width:44px;height:44px;top:28px;right:28px;border-color:var(--line);
   color:var(--warm-soft);font-size:1.05rem;opacity:1}
@@ -791,34 +794,34 @@ a.tile:hover .go{transform:none;background:var(--warm);color:#0a2429;border-colo
 .exp-head-row p{font-size:1rem}
 
 /* ruled lists — leadership, speaking, principles */
-.leadership-opening{font-family:var(--serif);font-size:1.3rem;line-height:1.55;font-weight:440}
-.leadership-opening strong{color:var(--warm-soft);font-weight:560}
-.leadership-list .n,.topic .n,.path .n{font-family:var(--serif);font-style:italic;
+.leadership-opening{font-family:var(--sans);font-size:1.3rem;line-height:1.55;font-weight:400}
+.leadership-opening strong{color:var(--warm-soft);font-weight:600}
+.leadership-list .n,.topic .n,.path .n{font-family:var(--sans);font-style:normal;font-weight:500;
   font-size:1rem;color:var(--warm-soft)}
-.leadership-list h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,2.5vw,1.95rem);
-  letter-spacing:0;font-variation-settings:normal}
+.leadership-list h3{font-family:var(--display);font-weight:500;font-size:clamp(1.45rem,2.5vw,1.95rem);
+  letter-spacing:0}
 .leadership-list p{font-size:1rem}
-.prin .mono{font-size:.72rem;letter-spacing:.2em;color:var(--warm-soft)}
-.prin h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,2.4vw,2rem);
-  letter-spacing:0;font-variation-settings:normal}
+.prin .label{font-size:.72rem;letter-spacing:.2em;color:var(--warm-soft)}
+.prin h3{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,2.4vw,2rem);
+  letter-spacing:0}
 .prin p{font-size:.99rem}
 .topic{padding:clamp(28px,4vh,40px) 8px}
 .topic::before{background:rgba(247,241,227,.03)}
-.topic h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.55rem,3vw,2.4rem);
-  letter-spacing:0;font-variation-settings:normal}
+.topic h3{font-family:var(--display);font-weight:500;font-size:clamp(1.55rem,3vw,2.4rem);
+  letter-spacing:0}
 .topic:hover h3,.topic:hover p{transform:translateX(6px)}
 .topic p{color:var(--muted);font-size:1rem}
 .topic .go{width:46px;height:46px;border-color:var(--line);color:var(--warm-soft)}
 .topic:hover .go{background:var(--warm);color:#0a2429;transform:none}
 
 /* contact — centred, calm; form as a quiet panel, underline fields */
-.cta .mono{font-size:.72rem;letter-spacing:.22em;color:var(--warm-soft)}
+.cta .label{font-size:.72rem;letter-spacing:.22em;color:var(--warm-soft)}
 .cta h2{font-size:clamp(2.7rem,5.6vw,4.6rem);max-width:18ch}
 .cta p.lead{color:var(--muted);font-size:1.02rem}
 .contact-form{background:rgba(247,241,227,.028);border:1px solid var(--line);
   border-radius:3px;max-width:720px}
-.contact-form h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,2.8vw,2.1rem);
-  letter-spacing:0;font-variation-settings:normal}
+.contact-form h3{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,2.8vw,2.1rem);
+  letter-spacing:0}
 .contact-form h3 .light{font-size:1em}
 .contact-form .form-note{font-size:.97rem}
 .field label{font-size:.68rem;letter-spacing:.2em;color:rgba(247,241,227,.6)}
@@ -828,27 +831,27 @@ a.tile:hover .go{transform:none;background:var(--warm);color:#0a2429;border-colo
 .field select{background-position:right 4px center}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;
   border-bottom-color:var(--warm)}
-.cta-routes a{font-weight:520}
+.cta-routes a{font-weight:600}
 .cta-routes a small{color:var(--muted);font-weight:400}
 .cta-routes a::after{height:1px}
 
 /* footer — composed, name set in serif at a civilised size */
 footer{background:var(--background);border-top:1px solid var(--line)}
 footer::before{display:none}
-.foot-top .mono{font-size:.72rem;letter-spacing:.22em;color:var(--warm-soft)}
+.foot-top .label{font-size:.72rem;letter-spacing:.22em;color:var(--warm-soft)}
 .foot-top h2{font-size:clamp(2.4rem,4.6vw,3.7rem)}
 .foot-top p.lead{color:var(--muted);font-size:1rem}
 .foot-cols h3{font-size:.68rem;letter-spacing:.2em;color:rgba(247,241,227,.55)}
 .foot-cols a{color:rgba(247,241,227,.8)}
 .foot-cols p{color:var(--muted);font-size:.97rem}
 .foot-base{color:rgba(247,241,227,.6);font-size:.85rem}
-.to-top{font-weight:540}
+.to-top{font-weight:600}
 .to-top .disc{width:42px;height:42px;border-color:var(--line)}
 .to-top:hover .disc{background:var(--warm);color:#0a2429;transform:none}
-.foot-name{font-family:var(--serif);font-weight:460;font-size:clamp(3.2rem,8.5vw,7rem);
+.foot-name{font-family:var(--display);font-weight:500;font-size:clamp(3.2rem,8.5vw,7rem);
   letter-spacing:.01em;line-height:1;color:rgba(247,241,227,.16);-webkit-text-stroke:0;
-  transform:none;margin:40px 0 26px;font-variation-settings:normal}
-.foot-name .fill{color:rgba(214,198,164,.4);font-weight:460}
+  transform:none;margin:40px 0 26px}
+.foot-name .fill{color:rgba(214,198,164,.4);font-weight:500}
 
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;padding-top:132px;gap:56px}
@@ -864,15 +867,15 @@ footer::before{display:none}
 
 /* ---------- hero credibility: short line, large wordmarks, proof below ---------- */
 .hero-credibility{margin-top:34px;padding-top:24px;border-top:1px solid var(--line);max-width:36rem}
-.hero-credibility-line{font-family:var(--serif);font-weight:460;font-size:clamp(1.14rem,1.9vw,1.28rem);
+.hero-credibility-line{font-family:var(--sans);font-weight:400;font-size:clamp(1.14rem,1.9vw,1.28rem);
   line-height:1.4;color:rgba(247,241,227,.92);margin:0;max-width:38ch}
 .hero-credibility-line em{font-style:italic;color:var(--warm-soft)}
 .hero-wordmarks{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin:16px 0 0}
 .hero-wordmarks .wm{font-family:var(--sans);font-size:clamp(1.6rem,3.1vw,2rem);
   line-height:1;color:rgba(247,241,227,.95);white-space:nowrap}
-.hero-wordmarks .wm-meta{font-weight:540;letter-spacing:-.015em}
-.hero-wordmarks .wm-tiktok{font-weight:740;letter-spacing:-.045em;font-variation-settings:"wdth" 92}
-.hero-wordmarks .wm-uber{font-weight:620;letter-spacing:-.01em;font-variation-settings:"wdth" 104}
+.hero-wordmarks .wm-meta{font-weight:600;letter-spacing:-.02em}
+.hero-wordmarks .wm-tiktok{font-weight:600;letter-spacing:-.02em}
+.hero-wordmarks .wm-uber{font-weight:600;letter-spacing:-.02em}
 .hero-wordmarks .sep{color:var(--warm);font-size:1.15rem;line-height:1}
 .hero-credibility + .hero-sub{margin-top:28px}
 @media (max-width:720px){
@@ -882,27 +885,27 @@ footer::before{display:none}
 
 /* ---------- proof, offer, room ---------- */
 .hero-proof{display:flex;flex-wrap:wrap;gap:9px 24px;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
-.hero-proof li{font-family:var(--mono);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(247,241,227,.74)}
+.hero-proof li{font-family:var(--sans);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(247,241,227,.74)}
 .hero-proof li b{color:var(--warm-soft);font-weight:500}
 .proof-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:end;margin-bottom:clamp(38px,6vh,60px)}
 .proof-head p{color:var(--muted);max-width:46ch;margin:0;font-size:1.04rem}
 .proof-table{border-top:1px solid var(--line)}
 .proof-row{display:grid;grid-template-columns:64px 1fr 1.15fr 1fr;gap:18px 30px;padding:clamp(26px,4vh,38px) 8px;border-bottom:1px solid var(--line);align-items:start}
-.proof-row .n{font-family:var(--serif);font-style:italic;color:var(--warm-soft);font-size:1rem;padding-top:4px}
-.proof-row h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.2;margin:0}
+.proof-row .n{font-family:var(--sans);font-style:normal;font-weight:500;color:var(--warm-soft);font-size:1rem;padding-top:4px}
+.proof-row h3{font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.2;margin:0}
 .proof-row p{margin:0;color:var(--muted);font-size:.99rem}
-.proof-row p b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,241,227,.55);font-weight:500;margin-bottom:8px}
+.proof-row p b{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,241,227,.55);font-weight:500;margin-bottom:8px}
 .proof-row .changed{color:var(--paper)}
 .scale-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(36px,6vh,56px);border:1px solid var(--line)}
 .scale-strip div{padding:24px 26px}
 .scale-strip div+div{border-left:1px solid var(--line)}
-.scale-strip strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.25;color:var(--warm-soft)}
+.scale-strip strong{display:block;font-family:var(--display);font-weight:500;font-size:1.35rem;line-height:1.25;color:var(--warm-soft)}
 .scale-strip span{display:block;margin-top:6px;color:var(--muted);font-size:.92rem}
 .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .offer-card{display:flex;flex-direction:column;background:rgba(247,241,227,.028);box-shadow:inset 0 0 0 1px var(--line);border-radius:3px;padding:clamp(30px,3.4vw,42px);transition:border-color .4s,background .4s}
 .offer-card:hover{box-shadow:inset 0 0 0 1px rgba(183,163,126,.5);background:rgba(247,241,227,.045)}
-.offer-card .for{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--warm-soft)}
-.offer-card h3{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.4vw,2.7rem);line-height:1.1;margin:18px 0 12px}
+.offer-card .for{font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--warm-soft)}
+.offer-card h3{font-family:var(--display);font-weight:500;font-size:clamp(2rem,3.4vw,2.7rem);line-height:1.1;margin:18px 0 12px}
 .offer-card>p{color:var(--muted);margin:0;font-size:.99rem}
 .offer-card ul{list-style:none;margin:26px 0 34px;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
 .offer-card li{color:rgba(247,241,227,.86);font-size:.97rem;padding-left:22px;position:relative}
@@ -912,16 +915,16 @@ footer::before{display:none}
 .photo-frame{margin:0}
 .photo-frame .frame{aspect-ratio:4/3;border-radius:3px;border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:28px;
  background:radial-gradient(80% 90% at 80% 10%,rgba(183,163,126,.16),transparent 55%),linear-gradient(160deg,#0c3439,#062026 70%)}
-.photo-frame .frame span{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:rgba(247,241,227,.78);max-width:16ch;line-height:1.35}
+.photo-frame .frame span{font-family:var(--sans);font-style:italic;font-size:1.25rem;color:rgba(247,241,227,.78);max-width:16ch;line-height:1.35}
 .photo-frame figcaption{display:flex;justify-content:space-between;gap:16px;padding:14px 2px 0;color:var(--muted);font-size:.92rem}
-.photo-frame figcaption b{color:var(--paper);font-weight:560}
-.photo-frame figcaption i{font-family:var(--mono);font-style:normal;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--warm-soft);padding-top:4px;white-space:nowrap}
+.photo-frame figcaption b{color:var(--paper);font-weight:600}
+.photo-frame figcaption i{font-family:var(--sans);font-style:normal;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--warm-soft);padding-top:4px;white-space:nowrap}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 .quote{margin:0;border:1px dashed rgba(183,163,126,.45);border-radius:3px;padding:clamp(28px,3.2vw,40px);background:rgba(247,241,227,.02)}
-.quote .mark{font-family:var(--serif);font-size:2.6rem;line-height:.6;color:var(--warm);display:block;margin-bottom:22px}
-.quote p{font-family:var(--serif);font-style:italic;font-size:1.22rem;line-height:1.5;color:rgba(247,241,227,.82);margin:0}
+.quote .mark{font-family:var(--sans);font-size:2.6rem;line-height:.6;color:var(--warm);display:block;margin-bottom:22px}
+.quote p{font-family:var(--sans);font-style:italic;font-size:1.22rem;line-height:1.5;color:rgba(247,241,227,.82);margin:0}
 .quote footer{border:0;padding:24px 0 0;margin:24px 0 0;border-top:1px solid var(--line);background:none;color:var(--muted);font-size:.9rem}
-.quote footer b{color:var(--paper);font-weight:560}
+.quote footer b{color:var(--paper);font-weight:600}
 @media (max-width:980px){
  .proof-head{grid-template-columns:1fr}
  .proof-row{grid-template-columns:44px 1fr}
@@ -1015,7 +1018,7 @@ section>.wrap{position:relative;z-index:1}
 .trust-flow.in .flow-line{transform:scaleX(1)}
 .flow-step{position:relative;text-align:left;padding-top:0}
 .flow-step .disc{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;
-  display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.05rem;
+  display:grid;place-items:center;font-family:var(--sans);font-style:normal;font-weight:500;font-size:1.05rem;
   color:var(--warm-soft);background:radial-gradient(circle at 32% 28%,#12484e,#07262c 72%);
   box-shadow:inset 0 0 0 1px rgba(183,163,126,.55),0 14px 30px -14px rgba(0,0,0,.65);
   opacity:.5;transform:translateY(6px) scale(.96);
@@ -1024,7 +1027,7 @@ section>.wrap{position:relative;z-index:1}
 .trust-flow.in .flow-step:nth-child(3) .disc{transition-delay:.55s}
 .trust-flow.in .flow-step:nth-child(4) .disc{transition-delay:1.1s}
 .trust-flow.in .flow-step:nth-child(5) .disc{transition-delay:1.65s}
-.flow-step h3{font-family:var(--serif);font-weight:500;font-size:1.32rem;line-height:1.25;
+.flow-step h3{font-family:var(--display);font-weight:500;font-size:1.32rem;line-height:1.25;
   margin:20px 0 8px}
 .flow-step p{margin:0;color:var(--muted);font-size:.96rem;max-width:26ch}
 @media (max-width:820px){
@@ -1173,11 +1176,11 @@ section>.wrap{position:relative;z-index:1}
 
 /* hero: three pathways, one per reader, each with its own action */
 .hero-paths{margin-top:36px;border-top:1px solid var(--line)}
-.hero-paths-intro{font-family:var(--serif);font-style:italic;font-size:1.08rem;
+.hero-paths-intro{font-family:var(--sans);font-style:italic;font-size:1.08rem;
   color:var(--warm-soft);margin:20px 0 6px}
 .hero-path{display:flex;align-items:center;justify-content:space-between;gap:22px;
   padding:17px 0;border-bottom:1px solid var(--line)}
-.hero-path-for{display:block;font-family:var(--mono);font-size:.68rem;font-weight:500;
+.hero-path-for{display:block;font-family:var(--sans);font-size:.68rem;font-weight:500;
   letter-spacing:.18em;text-transform:uppercase;color:var(--warm-soft)}
 .hero-path p{margin:5px 0 0;color:var(--paper);font-size:1rem;line-height:1.45;max-width:36ch}
 .hero-path .btn{flex:none;padding:13px 20px}
@@ -1189,7 +1192,7 @@ section>.wrap{position:relative;z-index:1}
 
 /* hero proof: the label stands apart, each area its own item */
 .hero-proof-block{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.hero-proof-label{display:block;font-family:var(--mono);font-size:.66rem;font-weight:500;
+.hero-proof-label{display:block;font-family:var(--sans);font-size:.66rem;font-weight:500;
   letter-spacing:.2em;text-transform:uppercase;color:var(--warm-soft)}
 .hero-proof{display:grid;grid-template-columns:1fr 1fr;gap:9px 26px;
   margin:12px 0 0;padding:0;border-top:0}
@@ -1202,19 +1205,20 @@ section>.wrap{position:relative;z-index:1}
 }
 
 /* about: two perspectives, labelled, so they stay distinct stacked */
-.about-label{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.2em;
+.about-label{font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.2em;
   text-transform:uppercase;color:var(--warm-soft);margin:0 0 16px}
 
 /* trust: one ruled block per topic, labelled before it is read */
 .trust-body{gap:24px}
 .trust-block{border-top:1px solid var(--line);padding-top:18px}
-.trust-block .trust-label{display:block;font-family:var(--mono);font-size:.68rem;font-weight:500;
+.trust-block .trust-label{display:block;font-family:var(--sans);font-size:.68rem;font-weight:500;
   letter-spacing:.2em;text-transform:uppercase;color:var(--warm-soft);margin-bottom:10px}
 
 /* ---------- trust.js: the working method, as code ----------
    The one panel carried over from the Stripe preview, redrawn
    in this page's own system: deep green panel, hairline border,
-   cream and quiet gold, the site's mono. Nothing else changes. */
+   cream and quiet gold. The site's one use of mono, kept
+   inside this panel only. Nothing else changes. */
 .trust-panel{max-width:760px;margin:clamp(44px,7vh,64px) 0 0;border-radius:3px;overflow:hidden;
   background:linear-gradient(155deg,#0d3a3e,var(--secondary) 60%,#072227);
   box-shadow:inset 0 0 0 1px var(--line),0 34px 60px -34px rgba(0,0,0,.65)}
@@ -1271,7 +1275,7 @@ h1,h2,h3{text-wrap:balance}
 section[id],article[id]{scroll-margin-top:96px}
 :focus-visible{outline:2px solid var(--warm-soft);outline-offset:3px;border-radius:4px}
 .skip-link{position:fixed;top:-64px;left:16px;z-index:200;background:var(--warm);
-  color:#0a2429;font-weight:640;font-size:.875rem;padding:12px 20px;
+  color:#0a2429;font-weight:600;font-size:.875rem;padding:12px 20px;
   border-radius:var(--radius-pill);text-decoration:none;transition:top .2s var(--ease)}
 .skip-link:focus{top:16px}
 
@@ -1284,7 +1288,7 @@ section[id],article[id]{scroll-margin-top:96px}
 .nav-links a::after{left:16px;right:16px;bottom:8px}
 .menu-btn{display:none;align-items:center;min-height:44px;padding:0 20px;cursor:pointer;
   background:transparent;color:var(--paper);border:1px solid rgba(247,241,227,.4);
-  border-radius:var(--radius-pill);font-family:var(--mono);font-size:.75rem;
+  border-radius:var(--radius-pill);font-family:var(--sans);font-size:.75rem;
   font-weight:500;letter-spacing:.16em;text-transform:uppercase}
 .menu-btn:hover{border-color:var(--warm-soft);color:var(--warm-soft)}
 
@@ -1306,7 +1310,7 @@ section[id],article[id]{scroll-margin-top:96px}
 /* hero */
 .hero-grid{padding-top:144px;padding-bottom:var(--s12);
   grid-template-columns:1.05fr .95fr;gap:var(--s8)}
-.hero .mono{font-size:.75rem;letter-spacing:.18em;line-height:1.6;
+.hero .label{font-size:.75rem;letter-spacing:.18em;line-height:1.6;
   margin-bottom:var(--s4);max-width:44ch}
 h1{font-size:clamp(3rem,5.5vw,4.75rem);line-height:1.05}
 .hero-role{margin-top:var(--s4);font-size:clamp(1.375rem,2.2vw,1.625rem);line-height:1.45}
@@ -1330,7 +1334,7 @@ h1{font-size:clamp(3rem,5.5vw,4.75rem);line-height:1.05}
 section{padding:var(--s10) 0}
 #trust{padding-top:0}
 .sec-top{padding-top:var(--s2);margin-bottom:var(--s6);gap:var(--s3)}
-.sec-top .mono{font-size:.75rem;letter-spacing:.18em}
+.sec-top .label{font-size:.75rem;letter-spacing:.18em}
 .sec-top .side{max-width:36ch;line-height:1.55;color:var(--muted)}
 h2{font-size:clamp(2.5rem,4.5vw,3.75rem);line-height:1.1}
 .sec-heading{margin-bottom:var(--s6)}
@@ -1408,7 +1412,7 @@ h2{font-size:clamp(2.5rem,4.5vw,3.75rem);line-height:1.1}
 /* principles: equal columns on the grid, no ragged dividers */
 .prin-grid{gap:var(--s6);border-top:var(--border)}
 .prin,.prin+.prin{border-left:0;padding:var(--s4) 0 0}
-.prin .mono{font-size:.75rem;letter-spacing:.18em}
+.prin .label{font-size:.75rem;letter-spacing:.18em}
 .prin h3{margin:var(--s2) 0 var(--s1);font-size:clamp(1.5rem,2.4vw,1.875rem);line-height:1.2}
 .prin p{font-size:.9375rem;line-height:1.65;color:var(--muted);max-width:36ch}
 
@@ -1420,7 +1424,7 @@ h2{font-size:clamp(2.5rem,4.5vw,3.75rem);line-height:1.1}
 .topic .go{width:48px;height:48px}
 
 /* contact */
-.cta .mono{font-size:.75rem;letter-spacing:.18em}
+.cta .label{font-size:.75rem;letter-spacing:.18em}
 .cta h2{font-size:clamp(2.75rem,5.5vw,4.5rem);margin-top:var(--s3)}
 .cta p.lead{margin-top:var(--s3);font-size:1rem;line-height:1.65;color:var(--muted)}
 .cta-actions{margin-top:var(--s5)}
@@ -1450,7 +1454,7 @@ h2{font-size:clamp(2.5rem,4.5vw,3.75rem);line-height:1.1}
 /* footer */
 footer{padding-top:var(--s10)}
 .foot-top{gap:var(--s8);padding-bottom:var(--s8)}
-.foot-top .mono{font-size:.75rem;letter-spacing:.18em;margin-bottom:var(--s2)}
+.foot-top .label{font-size:.75rem;letter-spacing:.18em;margin-bottom:var(--s2)}
 .foot-top h2{font-size:clamp(2.25rem,4.5vw,3.5rem)}
 .foot-top p.lead{margin-top:var(--s2);font-size:1rem;line-height:1.65;color:var(--muted)}
 .foot-actions{gap:var(--s2)}
@@ -1582,6 +1586,174 @@ header.scrolled{background:rgba(6,32,38,.72);
   .btn:active{transform:none}
 }
 
+/* ============================================================
+   TOP 3 PASS — judge, trust, contact.
+   1 Judge: no tan shape ever sits behind cream text. The drifting
+     hero blobs are gone, section washes are barely there, and the
+     header is solid and blurred at every scroll position, so text
+     contrast holds wherever the reader is. One segmented action,
+     Hire / Speak / Consult, sits in the first viewport with the
+     Meta, TikTok and Uber proof above it.
+   2 Trust: employer, role, timeframe and scope beside the offers
+     and the contact form. Every number is one Issa can stand over.
+   3 Contact: no surprise. The form says plainly, before anything
+     is pressed, that this page cannot send, and offers copy or
+     the visitor's own email app. The draft stays put either way.
+   ============================================================ */
+
+/* header: solid and blurred from the first pixel, not after scrolling */
+header{background:rgba(6,32,38,.94);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  border-bottom:1px solid var(--line)}
+header.scrolled{background:rgba(6,32,38,.94)}
+header.menu-open{background:rgba(6,32,38,.97)}
+header.menu-open .nav-links{background:rgba(6,32,38,.97)}
+
+/* hero: a still, dark ground. Nothing light drifts behind the words. */
+.hero{background:radial-gradient(80% 90% at 8% 100%,rgba(12,52,57,.5),transparent 62%),var(--background)}
+.hero::before,.hero::after{display:none}
+.portrait::before{background:radial-gradient(64% 58% at 50% 58%,rgba(24,92,98,.26),transparent 72%)}
+.chapter-light::before,.principles::before,.speaking::before{
+  background:radial-gradient(46% 30% at 4% 100%,rgba(18,72,78,.16),transparent 62%)}
+.cta::before{background:radial-gradient(46% 30% at 50% 0%,rgba(18,72,78,.18),transparent 65%)}
+.offer-card:first-child{background:rgba(247,241,227,.04)}
+
+/* small text stays comfortably readable on the green */
+.hero-proof li,.sec-top .side,.proof-row p,.offer-card>p,.offer-card li,
+.topic p,.field label,.form-note{color:rgba(247,241,227,.86)}
+.hero-path-for,.offer-card .for,.hero-proof-label{color:var(--warm-soft)}
+
+/* segmented primary action: three readers, one control */
+.hero-action{margin-top:var(--s4)}
+.hero-action-label{font-family:var(--sans);font-style:italic;font-size:1.08rem;
+  color:var(--warm-soft);margin:0 0 var(--s2)}
+.segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;
+  border:1px solid rgba(247,241,227,.32);border-radius:var(--radius-pill);
+  background:rgba(6,32,38,.72)}
+.segmented a{display:flex;align-items:center;justify-content:center;min-height:52px;
+  padding:0 var(--s2);border-radius:var(--radius-pill);text-decoration:none;text-align:center;
+  font-weight:600;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--paper);transition:background .2s,color .2s}
+.segmented a:hover{background:rgba(183,163,126,.22);color:var(--warm-soft)}
+.segmented a.primary{background:var(--warm);color:#0a2429}
+.segmented a.primary:hover{background:var(--warm-soft);color:#0a2429}
+.hero-action-note{margin:var(--s2) 0 0;color:rgba(247,241,227,.86);font-size:.95rem;max-width:46ch}
+.hero-action-note b{color:var(--paper);font-weight:600}
+
+/* employer record: role, timeframe, scope, outcome, row by row */
+.employer-record{margin-top:var(--s8);border-top:var(--border)}
+.employer-row{display:grid;grid-template-columns:1fr 1.2fr 1.6fr;gap:var(--s2) var(--s5);
+  padding:var(--s4) 0;border-bottom:1px solid var(--line);align-items:start}
+.employer-row .co{font-family:var(--sans);font-size:clamp(1.5rem,3vw,1.875rem);line-height:1.1;color:var(--paper)}
+.employer-row .co-meta{font-weight:600;letter-spacing:-.02em}
+.employer-row .co-tiktok{font-weight:600;letter-spacing:-.02em}
+.employer-row .co-uber{font-weight:600;letter-spacing:-.02em}
+.employer-row .when{display:block;margin-top:6px;font-family:var(--sans);font-size:.75rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--warm-soft)}
+.employer-row h3{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.3;margin:0}
+.employer-row p{margin:0;color:rgba(247,241,227,.86);font-size:.97rem;line-height:1.65;max-width:52ch}
+.employer-row p b{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--warm-soft);font-weight:500;margin-bottom:var(--s1)}
+.record-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s4)}
+.record-strip div{border:var(--border);border-radius:var(--radius-card);
+  background:rgba(247,241,227,.028);padding:var(--s3)}
+.record-strip strong{display:block;font-family:var(--display);font-weight:500;
+  font-size:1.6rem;line-height:1.15;color:var(--warm-soft)}
+.record-strip span{display:block;margin-top:6px;color:rgba(247,241,227,.86);font-size:.92rem;line-height:1.55}
+
+/* each offer: who it is for, the format, the next step, the proof */
+.offer-meta{margin:var(--s3) 0 0;padding-top:var(--s3);border-top:1px solid var(--line);
+  display:grid;gap:var(--s2)}
+.offer-meta div{display:grid;grid-template-columns:96px 1fr;gap:var(--s2)}
+.offer-meta dt{font-family:var(--sans);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--warm-soft);padding-top:4px}
+.offer-meta dd{margin:0;color:rgba(247,241,227,.9);font-size:.95rem;line-height:1.55}
+.offer-proof{margin:var(--s3) 0 var(--s4);padding:var(--s2) var(--s3);
+  border:1px solid rgba(183,163,126,.4);border-radius:12px;
+  background:rgba(183,163,126,.07);color:var(--paper);font-size:.95rem;line-height:1.6}
+.offer-proof b{color:var(--warm-soft);font-weight:600}
+
+/* contact: proof beside the form, intent as a segmented choice */
+.contact-proof{max-width:760px;margin:var(--s6) auto 0;text-align:left}
+.contact-proof .record-strip{margin-top:0}
+.contact-form{margin-top:var(--s3)}
+.intent-field{border:0;margin:0;padding:0;min-width:0}
+.intent-field legend{font-family:var(--sans);font-size:.75rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:rgba(247,241,227,.86);
+  padding:0;margin-bottom:var(--s1)}
+.intent-segmented{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;
+  border:1px solid rgba(247,241,227,.32);border-radius:var(--radius-pill);
+  background:rgba(6,32,38,.72)}
+.intent-segmented label{position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:48px;padding:0 var(--s1);border-radius:var(--radius-pill);cursor:pointer;
+  font-family:var(--sans);font-size:.85rem;font-weight:600;letter-spacing:.04em;
+  text-transform:none;color:var(--paper);text-align:center;transition:background .2s,color .2s}
+.intent-segmented label:hover{background:rgba(183,163,126,.2)}
+.intent-segmented input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.intent-segmented label:has(input:checked){background:var(--warm);color:#0a2429}
+.intent-segmented label:has(input:focus-visible){outline:2px solid var(--warm-soft);outline-offset:3px}
+.field-hint{margin:0;color:rgba(247,241,227,.78);font-size:.9rem;line-height:1.55}
+.field-error{margin:0;color:#f0b9a4;font-size:.92rem;line-height:1.5}
+.field-error:empty{display:none}
+.field [aria-invalid="true"]{border-color:#e0a08a;box-shadow:0 0 0 3px rgba(224,160,138,.22)}
+.form-how{margin:0 0 var(--s4);padding:var(--s2) var(--s3);border:1px solid var(--line);
+  border-radius:12px;background:rgba(6,32,38,.5);color:rgba(247,241,227,.9);
+  font-size:.97rem;line-height:1.65}
+.form-how b{color:var(--warm-soft);font-weight:600}
+.form-status{color:var(--paper);line-height:1.6}
+.form-status b{color:var(--warm-soft)}
+.btn[disabled]{opacity:.65;cursor:wait;transform:none}
+
+/* first viewport on desktop too: headline, proof and action together */
+@media (min-width:981px){
+  .hero-grid{padding-top:112px;padding-bottom:var(--s8);align-items:center}
+  h1{font-size:clamp(3rem,5vw,4.4rem)}
+  .hero .label{margin-bottom:var(--s3)}
+  .hero-role{margin-top:var(--s3)}
+  .hero-credibility{margin-top:var(--s3);padding-top:var(--s2)}
+  .hero-proof-block{margin-top:var(--s2);padding-top:var(--s2)}
+  .hero-action{margin-top:var(--s3)}
+  .portrait{width:min(400px,100%)}
+}
+.intent-segmented label{overflow:hidden}
+.intent-segmented input{width:100%;height:100%;margin:0}
+
+/* first viewport on a phone: headline, proof, action, then portrait */
+@media (max-width:980px){
+  .hero-grid{padding-top:104px;gap:var(--s5);padding-bottom:var(--s8)}
+  .employer-row{grid-template-columns:1fr;gap:var(--s2)}
+  .record-strip{grid-template-columns:1fr}
+  .contact-proof .record-strip{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:720px){
+  .hero-grid{padding-top:96px}
+  .hero .label{margin-bottom:var(--s3);font-size:.7rem}
+  h1{font-size:clamp(2.6rem,12vw,3.4rem)}
+  .hero-role{margin-top:var(--s3);font-size:1.22rem}
+  .hero-credibility{margin-top:var(--s3);padding-top:var(--s2)}
+  .hero-credibility-line{font-size:1.05rem}
+  .hero-wordmarks{margin-top:var(--s1)}
+  .hero-wordmarks .wm{font-size:1.45rem}
+  .hero-proof-block{margin-top:var(--s2);padding-top:var(--s2)}
+  .hero-proof{grid-template-columns:1fr 1fr;gap:6px var(--s2)}
+  .hero-proof li{font-size:.68rem}
+  .hero-action{margin-top:var(--s3)}
+  .segmented a{min-height:52px;font-size:.82rem;padding:0 6px}
+  .portrait{width:min(300px,78vw)}
+  .intent-segmented{grid-template-columns:1fr 1fr;border-radius:16px}
+  .intent-segmented label{border-radius:12px}
+  .contact-proof .record-strip{grid-template-columns:1fr}
+  .offer-meta div{grid-template-columns:84px 1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero-action{animation:heroIn .8s var(--ease) .55s both}
+}
+@media (prefers-reduced-motion:reduce){
+  .segmented a,.intent-segmented label{transition:none}
+  .hero-role,.hero-credibility,.hero-action,.portrait{animation:none;opacity:1;transform:none}
+  h1 .line>span{animation:none;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -1613,7 +1785,7 @@ header.scrolled{background:rgba(6,32,38,.72);
   <div class="hero" id="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="mono">Issa Buka · Trust and safety, policy and risk leader</p>
+        <p class="label">Issa Buka · Trust and safety, policy and risk leader</p>
         <h1>
           <span class="sr-only">Issa Buka, </span>
           <span class="line"><span>Helping platforms</span></span>
@@ -1637,29 +1809,14 @@ header.scrolled{background:rgba(6,32,38,.72);
             </ul>
           </div>
         </div>
-        <div class="hero-paths">
-          <p class="hero-paths-intro">Three separate ways to work together. Pick yours.</p>
-          <div class="hero-path">
-            <div>
-              <span class="hero-path-for">For hiring teams</span>
-              <p>Senior trust and safety leadership for your team.</p>
-            </div>
-            <a class="btn btn-warm magnetic" href="#offer-hire"><span class="roll"><span>Hire Issa</span></span><span class="arr" aria-hidden="true">↓</span></a>
-          </div>
-          <div class="hero-path">
-            <div>
-              <span class="hero-path-for">For event organisers</span>
-              <p>A talk that earns its place on the agenda.</p>
-            </div>
-            <a class="btn btn-ghost magnetic" href="#offer-speak"><span class="roll"><span>Book a talk</span></span><span class="arr" aria-hidden="true">↓</span></a>
-          </div>
-          <div class="hero-path">
-            <div>
-              <span class="hero-path-for">For leadership teams</span>
-              <p>A calm outside view before a difficult decision scales.</p>
-            </div>
-            <a class="btn btn-ghost magnetic" href="#offer-consult"><span class="roll"><span>Consult</span></span><span class="arr" aria-hidden="true">↓</span></a>
-          </div>
+        <div class="hero-action">
+          <p class="hero-action-label">Three separate ways to work together. Pick yours.</p>
+          <nav class="segmented" aria-label="Ways to work with Issa">
+            <a class="primary" href="#contact" data-topic="Hiring">Hire</a>
+            <a href="#contact" data-topic="Speaking or a workshop">Speak</a>
+            <a href="#contact" data-topic="Consulting">Consult</a>
+          </nav>
+          <p class="hero-action-note"><b>Hiring teams, event organisers, leadership teams.</b> Pick one and the contact form is already set to that conversation. Or <a href="#offer">read the three offers first</a>.</p>
         </div>
       </div>
       <figure class="portrait" id="portrait">
@@ -1675,7 +1832,7 @@ header.scrolled{background:rgba(6,32,38,.72);
   <section class="chapter-light" id="about">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">01. About &amp; expertise</span>
+        <span class="label">01. About &amp; expertise</span>
         <span class="rule" aria-hidden="true"></span>
         <span class="side">Start here. Why this work matters, and what I do best when it does.</span>
       </div>
@@ -1693,7 +1850,7 @@ header.scrolled{background:rgba(6,32,38,.72);
       </div>
       <div class="exp-head-row merged-bridge rv" id="expertise">
         <div>
-          <p class="mono merged-kicker">Expertise</p>
+          <p class="label merged-kicker">Expertise</p>
           <h2>What I am <span class="light">good at.</span></h2>
         </div>
         <div>
@@ -1741,7 +1898,7 @@ header.scrolled{background:rgba(6,32,38,.72);
   <section class="chapter-light" id="trust">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">02. The work behind trust</span>
+        <span class="label">02. The work behind trust</span>
         <span class="rule" aria-hidden="true"></span>
         <span class="side">That thinking in practice, in plain language.</span>
       </div>
@@ -1813,7 +1970,7 @@ header.scrolled{background:rgba(6,32,38,.72);
   <!-- PROOF: what I have done, what changed -->
   <section class="chapter-light" id="proof">
     <div class="wrap">
-      <div class="sec-top rv"><span class="mono">03. Proof</span><span class="rule" aria-hidden="true"></span><span class="side">The record, row by row.</span></div>
+      <div class="sec-top rv"><span class="label">03. Proof</span><span class="rule" aria-hidden="true"></span><span class="side">The record, row by row.</span></div>
       <div class="proof-head rv">
         <h2>Experience you can <span class="light">point to.</span></h2>
         <p>Each row answers two questions, in its own column. What did I lead? And what changed for the people using the platform?</p>
@@ -1832,6 +1989,29 @@ header.scrolled{background:rgba(6,32,38,.72);
           <p><b>What I led</b>Clear rules and a person in charge of the judgement calls, set before AI reached more people. Fairness checked across languages and places.</p>
           <p class="changed"><b>What changed</b>Results checked after launch, and lessons put back into the work rather than left in a report.</p></article>
       </div>
+
+      <div class="employer-record rv" aria-label="Roles at Meta, TikTok and Uber">
+        <article class="employer-row">
+          <div><span class="co co-uber">Uber</span><span class="when">Since August 2024</span></div>
+          <h3>Senior Program Manager, Platform Integrity</h3>
+          <p><b>Scope, and what changed</b>Platform integrity at global scale, where one failure can reach millions before anyone has time to react. Hard calls get a named owner, a clear rule and a review afterwards, so each decision can be explained plainly to the person affected.</p>
+        </article>
+        <article class="employer-row">
+          <div><span class="co co-tiktok">TikTok</span><span class="when">2023 to 2024</span></div>
+          <h3>Program Manager, Trust and Safety</h3>
+          <p><b>Scope, and what changed</b>Trust and safety programmes across languages and places. Rules people could actually follow on a busy day, and the same decision made the same way, so protection did not depend on where a person happened to live.</p>
+        </article>
+        <article class="employer-row">
+          <div><span class="co co-meta">Meta</span><span class="when">2019 to 2023</span></div>
+          <h3>Global Program Manager, after Global Risk Operations Specialist</h3>
+          <p><b>Scope, and what changed</b>Civic integrity and high severity societal harms: violence and incitement, harassment and scams. False stories and organised attacks spotted early and slowed, protection improved where it was weakest, then reviewed afterwards to see whether the work actually helped.</p>
+        </article>
+      </div>
+      <div class="record-strip rv" aria-label="The record in numbers">
+        <div><strong>3 global platforms</strong><span>Meta, TikTok and Uber, each at a scale where small failures travel far.</span></div>
+        <div><strong>Since 2019</strong><span>Trust, safety, policy and risk work, from risk operations to senior program leadership.</span></div>
+        <div><strong>Teams of up to 15</strong><span>People led directly, alongside rule writers, builders and local experts.</span></div>
+      </div>
     </div>
   </section>
 
@@ -1839,7 +2019,7 @@ header.scrolled{background:rgba(6,32,38,.72);
   <section class="chapter-light" id="leadership">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">04. Executive leadership</span>
+        <span class="label">04. Executive leadership</span>
         <span class="rule" aria-hidden="true"></span>
         <span class="side">That record, applied when the call is hard.</span>
       </div>
@@ -1911,15 +2091,15 @@ header.scrolled{background:rgba(6,32,38,.72);
   <section class="principles" aria-label="Working principles">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">05. Working principles</span>
+        <span class="label">05. Working principles</span>
         <span class="rule" aria-hidden="true"></span>
         <span class="side">The habits behind that leadership, especially when the pressure rises.</span>
       </div>
       <h2 class="sr-only">Working principles</h2>
       <div class="prin-grid">
-        <div class="prin rv"><span class="mono">Habit one</span><h3>Say it plainly</h3><p>If a rule needs a flowchart and a quiet prayer to understand, it is not ready yet. Plain language is not dumbing down. It is respect.</p></div>
-        <div class="prin rv"><span class="mono">Habit two</span><h3>Be predictable</h3><p>People can accept a decision they dislike far more easily than one they cannot understand. Consistency is how a platform earns the benefit of the doubt.</p></div>
-        <div class="prin rv"><span class="mono">Habit three</span><h3>Own the hard call</h3><p>Difficult decisions do not improve with age. Name who owns it, decide in good time, and write down why. Future you will be grateful.</p></div>
+        <div class="prin rv"><span class="label">Habit one</span><h3>Say it plainly</h3><p>If a rule needs a flowchart and a quiet prayer to understand, it is not ready yet. Plain language is not dumbing down. It is respect.</p></div>
+        <div class="prin rv"><span class="label">Habit two</span><h3>Be predictable</h3><p>People can accept a decision they dislike far more easily than one they cannot understand. Consistency is how a platform earns the benefit of the doubt.</p></div>
+        <div class="prin rv"><span class="label">Habit three</span><h3>Own the hard call</h3><p>Difficult decisions do not improve with age. Name who owns it, decide in good time, and write down why. Future you will be grateful.</p></div>
       </div>
     </div>
   </section>
@@ -1927,25 +2107,43 @@ header.scrolled{background:rgba(6,32,38,.72);
   <!-- OFFER: hire, speak, consult -->
   <section class="chapter-light" id="offer">
     <div class="wrap">
-      <div class="sec-top rv"><span class="mono">06. The offer</span><span class="rule" aria-hidden="true"></span><span class="side">Three separate ways to work together. Pick the one that fits you.</span></div>
+      <div class="sec-top rv"><span class="label">06. The offer</span><span class="rule" aria-hidden="true"></span><span class="side">Three separate ways to work together. Pick the one that fits you.</span></div>
       <h2 class="rv sec-heading">Hire. Speak. <span class="light">Consult.</span></h2>
       <div class="offer-grid">
         <article class="offer-card rv" id="offer-hire">
           <span class="for">For hiring teams</span><h3>Hire</h3>
           <p>Senior trust and safety, policy and risk leadership for platforms where the hard calls are getting harder.</p>
           <ul><li>Direction when facts are moving and pressure is high</li><li>Work that gets different teams pulling in the same direction</li><li>Outcomes owned, measured and explained plainly</li></ul>
+          <dl class="offer-meta">
+            <div><dt>Who</dt><dd>Hiring teams filling a senior trust, safety, policy or risk role.</dd></div>
+            <div><dt>Format</dt><dd>A full time leadership role, owning direction, delivery and results.</dd></div>
+            <div><dt>Next step</dt><dd>Send the role and what success looks like in the first year.</dd></div>
+          </dl>
+          <p class="offer-proof"><b>The proof:</b> Senior Program Manager, Platform Integrity at Uber since 2024. Before that, TikTok and Meta. Teams of up to 15 led directly.</p>
           <a class="btn btn-warm" href="#contact" data-topic="Hiring"><span class="roll"><span>Start a hiring conversation</span></span><span class="arr" aria-hidden="true">→</span></a>
         </article>
         <article class="offer-card rv" id="offer-speak">
           <span class="for">For event organisers</span><h3>Speak</h3>
           <p>Keynotes, panels and workshops with honest stories from real platform decisions, and lessons your audience can use on Monday.</p>
           <ul><li>Keeping people safe online, explained in plain language</li><li>Stories first, frameworks second, jargon never</li><li>Shaped to your audience and your agenda</li></ul>
+          <dl class="offer-meta">
+            <div><dt>Who</dt><dd>Event organisers who want substance, not a sales pitch.</dd></div>
+            <div><dt>Format</dt><dd>Keynote, panel or workshop, shaped to your audience and agenda.</dd></div>
+            <div><dt>Next step</dt><dd>Send the date, the audience and the conversation you want to start.</dd></div>
+          </dl>
+          <p class="offer-proof"><b>The proof:</b> Real platform decisions from Meta, TikTok and Uber since 2019, told as stories your audience can use on Monday.</p>
           <a class="btn btn-ghost" href="#contact" data-topic="Speaking or a workshop"><span class="roll"><span>Book a talk</span></span><span class="arr" aria-hidden="true">→</span></a>
         </article>
         <article class="offer-card rv" id="offer-consult">
           <span class="for">For leadership teams</span><h3>Consult</h3>
           <p>A calm outside view before a difficult decision about rules, safety or AI reaches more people than you can easily pull back.</p>
           <ul><li>Reviews of your rules and how decisions get made</li><li>Civic integrity readiness for crises and big launches</li><li>Clear recommendations, with owners and next steps</li></ul>
+          <dl class="offer-meta">
+            <div><dt>Who</dt><dd>Leadership teams facing a hard call about rules, safety or AI.</dd></div>
+            <div><dt>Format</dt><dd>A focused review, then clear recommendations with owners.</dd></div>
+            <div><dt>Next step</dt><dd>Send the decision, the deadline and what is keeping you up at night.</dd></div>
+          </dl>
+          <p class="offer-proof"><b>The proof:</b> Civic integrity and high severity harms work at Meta, trust and safety at TikTok, platform integrity at Uber. Four harm areas, one calm method.</p>
           <a class="btn btn-ghost" href="#contact" data-topic="Consulting"><span class="roll"><span>Ask for a consult</span></span><span class="arr" aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -1956,33 +2154,33 @@ header.scrolled{background:rgba(6,32,38,.72);
   <section class="speaking" id="speaking">
     <div class="wrap">
       <div class="sec-top rv">
-        <span class="mono">07. Speaking topics</span>
+        <span class="label">07. Speaking topics</span>
         <span class="rule" aria-hidden="true"></span>
         <span class="side">One of those ways, in the room. Talks and workshops with clear, practical lessons from real platform decisions.</span>
       </div>
       <h2 class="rv sec-heading">Conversations,<br><span class="light">not lectures.</span></h2>
       <div class="topics">
-        <a class="topic rv" href="#contact">
+        <a class="topic rv" href="#contact" data-topic="Speaking or a workshop">
           <span class="n">/ 01</span>
           <span><h3>What trust looks like on an ordinary Tuesday</h3><p>Grand statements are easy on launch day. This is about the unglamorous daily work that decides whether people believe you on all the other days.</p></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="topic rv" href="#contact">
+        <a class="topic rv" href="#contact" data-topic="Speaking or a workshop">
           <span class="n">/ 02</span>
           <span><h3>Growing fast without breaking faith</h3><p>Every platform reaches the point where yesterday’s safeguards stop keeping up. How to notice that moment early, and what to build before it bites.</p></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="topic rv" href="#contact">
+        <a class="topic rv" href="#contact" data-topic="Speaking or a workshop">
           <span class="n">/ 03</span>
           <span><h3>Policy people can actually use</h3><p>The gap between what a policy says and what happens at midnight is where trust goes to die. A practical look at closing it, with examples.</p></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="topic rv" href="#contact">
+        <a class="topic rv" href="#contact" data-topic="Speaking or a workshop">
           <span class="n">/ 04</span>
           <span><h3>Seeing risk clearly, wherever it appears</h3><p>How to judge what needs attention first across very different markets, without flattening the local detail that makes the judgement sound.</p></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="topic rv" href="#contact">
+        <a class="topic rv" href="#contact" data-topic="Speaking or a workshop">
           <span class="n">/ 05</span>
           <span><h3>AI moves fast. Trust must move with it</h3><p>What responsible AI looks like in practice. Clear rules, a person in charge, results checked, and fairness that holds across languages and places.</p></span>
           <span class="go" aria-hidden="true">→</span>
@@ -1994,7 +2192,7 @@ header.scrolled{background:rgba(6,32,38,.72);
   <!-- CTA -->
   <section class="cta" id="contact">
     <div class="wrap">
-      <p class="mono rv">08. Contact</p>
+      <p class="label rv">08. Contact</p>
       <h2 class="rv">What is <span class="light">keeping you up at night?</span></h2>
       <p class="lead rv">Whatever brought you here, start with the story so far. A note on LinkedIn is enough. Expect a reply like a person, not a brochure.</p>
       <div class="cta-actions rv">
@@ -2003,48 +2201,62 @@ header.scrolled{background:rgba(6,32,38,.72);
           <span class="arr" aria-hidden="true">→</span>
         </a>
       </div>
+      <div class="contact-proof rv" aria-label="Why write to Issa">
+        <div class="record-strip">
+          <div><strong>Meta · TikTok · Uber</strong><span>Senior trust, safety and platform integrity roles since 2019.</span></div>
+          <div><strong>Teams of up to 15</strong><span>Led directly, with outcomes owned and explained plainly.</span></div>
+          <div><strong>Replies in person</strong><span>Expect a reply like a person, not a brochure.</span></div>
+        </div>
+      </div>
       <form class="contact-form rv" id="contactForm" novalidate>
-        <h3>Prefer to write? <span class="light">Send a message.</span></h3>
-        <p class="form-note">Fill this in and your own email app will open with the message ready to send. Nothing is sent from this page, and no address is shown here.</p>
+        <h3>Prefer to write? <span class="light">Start here.</span></h3>
+        <p class="form-note">Four fields, nothing more. Your draft stays on this page while you decide how to send it.</p>
+        <p class="form-how"><b>How sending works:</b> this page cannot send messages itself, and no address is shown here. When you are ready, either <b>copy the message</b> and paste it wherever you write from, or <b>open it ready written in your own email app</b> and press send there. Nothing is sent until you do.</p>
         <div class="form-grid">
+          <div class="field full">
+            <fieldset class="intent-field">
+              <legend>What is this about?</legend>
+              <div class="intent-segmented" id="intentSegmented">
+                <label><input type="radio" name="topic" value="Hiring" checked>Hire</label>
+                <label><input type="radio" name="topic" value="Speaking or a workshop">Speak</label>
+                <label><input type="radio" name="topic" value="Consulting">Consult</label>
+                <label><input type="radio" name="topic" value="Something else">Something else</label>
+              </div>
+            </fieldset>
+            <p class="field-hint" id="intentHint">For hiring teams: the role, the team, and what success looks like in the first year.</p>
+          </div>
           <div class="field">
             <label for="cf-name">Your name</label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="cf-name-error">
+            <p class="field-error" id="cf-name-error"></p>
           </div>
           <div class="field">
             <label for="cf-email">Your email</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-          </div>
-          <div class="field full">
-            <label for="cf-topic">What is this about?</label>
-            <select id="cf-topic" name="topic">
-              <option>Hiring</option>
-              <option>Speaking or a workshop</option>
-              <option>Consulting</option>
-              <option>Something else</option>
-            </select>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="cf-email-error">
+            <p class="field-error" id="cf-email-error"></p>
           </div>
           <div class="field full">
             <label for="cf-message">Your message</label>
-            <textarea id="cf-message" name="message" placeholder="Start with the story so far…" required></textarea>
+            <textarea id="cf-message" name="message" placeholder="Start with the story so far…" required aria-describedby="cf-message-error"></textarea>
+            <p class="field-error" id="cf-message-error"></p>
           </div>
         </div>
         <div class="form-actions">
-          <button class="btn btn-warm magnetic" type="submit">
-            <span class="roll"><span>Open in my email app</span><span>Open in my email app</span></span>
-            <span class="arr" aria-hidden="true">→</span>
-          </button>
-          <button class="btn btn-ghost magnetic" type="button" id="copyMessage">
-            <span class="roll"><span>Copy message instead</span><span>Copy message instead</span></span>
+          <button class="btn btn-warm" type="button" id="copyMessage">
+            <span class="roll"><span>Copy my message</span></span>
             <span class="arr" aria-hidden="true">⧉</span>
+          </button>
+          <button class="btn btn-ghost" type="submit" id="emailAppBtn">
+            <span class="roll"><span>Open in my email app</span></span>
+            <span class="arr" aria-hidden="true">→</span>
           </button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </div>
       </form>
       <div class="cta-routes rv">
-        <a href="#offer-hire">Hiring?<small>Senior leadership for hard calls</small></a>
-        <a href="#offer-speak">Speaking?<small>Keynotes, panels and workshops</small></a>
-        <a href="#offer-consult">Consulting?<small>A calm outside view, before it scales</small></a>
+        <a href="#contact" data-topic="Hiring">Hiring?<small>Senior leadership for hard calls</small></a>
+        <a href="#contact" data-topic="Speaking or a workshop">Speaking?<small>Keynotes, panels and workshops</small></a>
+        <a href="#contact" data-topic="Consulting">Consulting?<small>A calm outside view, before it scales</small></a>
       </div>
     </div>
   </section>
@@ -2055,7 +2267,7 @@ header.scrolled{background:rgba(6,32,38,.72);
   <div class="wrap foot-in">
     <div class="foot-top">
       <div>
-        <p class="mono">Thanks for stopping by</p>
+        <p class="label">Thanks for stopping by</p>
         <h2>Here’s to platforms<br><span class="light">people can relax on.</span></h2>
         <p class="lead">Trust is earned in the moments nobody applauds. A fair answer. A clear reason. A problem handled before it becomes a story. That quiet work is the work that matters. If that sounds like the help you need, start the conversation.</p>
       </div>
@@ -2124,7 +2336,7 @@ header.scrolled{background:rgba(6,32,38,.72);
   var header = document.getElementById('header');
   var progress = document.getElementById('progress');
   var navLinks = document.querySelectorAll('[data-nav]');
-  var sections = ['about','proof','leadership','offer','speaking','contact'].map(function(id){return document.getElementById(id);});
+  var sections = ['about','proof','leadership','offer','speaking','contact'].map(function(id){return document.getElementById(id)});
   var ticking = false;
   function onScroll(){
     var y = window.scrollY || 0;
@@ -2190,43 +2402,105 @@ header.scrolled{background:rgba(6,32,38,.72);
   }
 
   /* ---------- contact form ----------
-     The destination is assembled only when the visitor acts, so no
-     address appears in the page text or markup for scrapers to lift.
-     The visitor's own email app does the sending. */
+     This page cannot send, and it says so before anything is pressed.
+     The visitor copies the message, or opens it ready written in their
+     own email app and presses send there. The destination is assembled
+     only when the visitor acts, so no address appears in the page text.
+     The draft is never cleared: copying, opening the email app, or
+     wandering off to read the offers leaves every word in place. */
   var contactForm = document.getElementById('contactForm');
+  var intentHints = {
+    'Hiring': 'For hiring teams: the role, the team, and what success looks like in the first year.',
+    'Speaking or a workshop': 'For event organisers: the date, the audience, and the conversation you want to start.',
+    'Consulting': 'For leadership teams: the decision, the deadline, and what is keeping you up at night.',
+    'Something else': 'Start with the story so far. A few honest lines beat a polished pitch.'
+  };
+  var intentPlaceholders = {
+    'Hiring': 'The role is… The team needs… Success in year one looks like…',
+    'Speaking or a workshop': 'The event is… The audience is… We would love them to leave thinking…',
+    'Consulting': 'The decision we face is… The deadline is… What worries us most is…',
+    'Something else': 'Start with the story so far…'
+  };
+  function currentTopic(){
+    var checked = document.querySelector('input[name="topic"]:checked');
+    return checked ? checked.value : 'Hiring';
+  }
+  function setTopic(topic){
+    document.querySelectorAll('input[name="topic"]').forEach(function(radio){
+      radio.checked = radio.value === topic;
+    });
+    var hint = document.getElementById('intentHint');
+    if (hint && intentHints[topic]) hint.textContent = intentHints[topic];
+    var msg = document.getElementById('cf-message');
+    if (msg && intentPlaceholders[topic]) msg.placeholder = intentPlaceholders[topic];
+  }
+  document.querySelectorAll('[data-topic]').forEach(function(a){
+    a.addEventListener('click', function(){ setTopic(a.getAttribute('data-topic')); });
+  });
+  document.querySelectorAll('input[name="topic"]').forEach(function(radio){
+    radio.addEventListener('change', function(){ setTopic(radio.value); });
+  });
   if (contactForm){
     var formStatus = document.getElementById('formStatus');
+    var fields = [
+      {id:'cf-name', error:'cf-name-error', test:function(v){ return v.length > 0; },
+       message:'Add your name, so Issa knows who is writing.'},
+      {id:'cf-email', error:'cf-email-error', test:function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); },
+       message:'Add an email address Issa can reply to, like you@example.com.'},
+      {id:'cf-message', error:'cf-message-error', test:function(v){ return v.length > 0; },
+       message:'Add a message first. A few honest lines are plenty.'}
+    ];
+    function checkField(f, announce){
+      var el = document.getElementById(f.id);
+      var err = document.getElementById(f.error);
+      var ok = f.test(el.value.trim());
+      if (ok){ el.removeAttribute('aria-invalid'); err.textContent = ''; }
+      else if (announce){ el.setAttribute('aria-invalid','true'); err.textContent = f.message; }
+      return ok;
+    }
+    fields.forEach(function(f){
+      var el = document.getElementById(f.id);
+      el.addEventListener('blur', function(){ if (el.value.trim()) checkField(f, true); });
+      el.addEventListener('input', function(){
+        if (el.getAttribute('aria-invalid') === 'true') checkField(f, true);
+      });
+    });
     function formValues(){
       return {
         name: document.getElementById('cf-name').value.trim(),
         email: document.getElementById('cf-email').value.trim(),
-        topic: document.getElementById('cf-topic').value,
+        topic: currentTopic(),
         message: document.getElementById('cf-message').value.trim()
       };
     }
-    function formValid(v){
-      var nameEl = document.getElementById('cf-name');
-      var emailEl = document.getElementById('cf-email');
-      var msgEl = document.getElementById('cf-message');
-      [nameEl, emailEl, msgEl].forEach(function(el){ el.removeAttribute('aria-invalid'); });
-      if (!v.name){ formStatus.textContent = 'Add your name first.'; nameEl.setAttribute('aria-invalid','true'); nameEl.focus(); return false; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){ formStatus.textContent = 'Add an email address Issa can reply to.'; emailEl.setAttribute('aria-invalid','true'); emailEl.focus(); return false; }
-      if (!v.message){ formStatus.textContent = 'Add a message first.'; msgEl.setAttribute('aria-invalid','true'); msgEl.focus(); return false; }
+    function formValid(){
+      var firstBad = null;
+      fields.forEach(function(f){
+        if (!checkField(f, true) && !firstBad) firstBad = document.getElementById(f.id);
+      });
+      if (firstBad){
+        formStatus.textContent = 'Nearly there. The fields marked above need a little more, and everything you have written is still here.';
+        firstBad.focus();
+        return false;
+      }
       return true;
     }
     function composed(v){
       return {
-        subject: v.topic + ' — message from ' + v.name,
-        body: v.message + '\n\n— ' + v.name + '\nReply to: ' + v.email
+        subject: v.topic + ' \u2014 message from ' + v.name,
+        body: v.message + '\n\n\u2014 ' + v.name + '\nReply to: ' + v.email
       };
     }
     contactForm.addEventListener('submit', function(e){
       e.preventDefault();
-      var v = formValues();
-      if (!formValid(v)) return;
-      var c = composed(v);
+      if (!formValid()) return;
+      var c = composed(formValues());
+      var btn = document.getElementById('emailAppBtn');
+      var label = btn.querySelector('.roll span');
+      btn.disabled = true;
+      label.textContent = 'Opening your email app\u2026';
+      formStatus.textContent = 'Opening your email app with the message ready written.';
       var dest = ['issabuka01','gmail.com'].join('@');
-      formStatus.textContent = 'Opening your email app…';
       var mailLink = document.createElement('a');
       mailLink.href = 'mailto:' + dest +
         '?subject=' + encodeURIComponent(c.subject) +
@@ -2234,27 +2508,27 @@ header.scrolled{background:rgba(6,32,38,.72);
       document.body.appendChild(mailLink);
       mailLink.click();
       mailLink.remove();
+      window.setTimeout(function(){
+        btn.disabled = false;
+        label.textContent = 'Open in my email app';
+        formStatus.innerHTML = '<b>Nothing has been sent yet.</b> Your email app should now hold the message, ready for you to press send there. Your draft also stays on this page, in case you would rather copy it instead.';
+      }, 900);
     });
     document.getElementById('copyMessage').addEventListener('click', function(){
-      var v = formValues();
-      if (!formValid(v)) return;
-      var c = composed(v);
+      if (!formValid()) return;
+      var c = composed(formValues());
       var text = c.subject + '\n\n' + c.body;
-      function done(){ formStatus.textContent = 'Message copied. Paste it wherever you write from.'; }
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(done, function(){ formStatus.textContent = 'Copy did not work here — use the email app button.'; });
-      } else {
-        formStatus.textContent = 'Copy did not work here — use the email app button.';
+      function done(){
+        formStatus.innerHTML = '<b>Copied.</b> Paste it into LinkedIn or wherever you write from, and press send there. Your draft stays on this page too.';
       }
+      function failed(){
+        formStatus.textContent = 'Copy did not work in this browser. Your draft is safe above: select the message text, or use the email app button.';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, failed);
+      } else { failed(); }
     });
   }
-
-  document.querySelectorAll('[data-topic]').forEach(function(a){
-    a.addEventListener('click', function(){
-      var sel = document.getElementById('cf-topic');
-      if (sel) sel.value = a.getAttribute('data-topic');
-    });
-  });
 
   /* ---------- mobile menu ---------- */
   var menuBtn = document.getElementById('menuBtn');
